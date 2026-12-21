@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import tijme from '../assets/robert1.png';
+import tijme from '../assets/john.jpg';
 
 // Echt bewijs overtuigt het best. Zolang hier niets staat, toont de site dit blok niet.
 // Vul alleen echte gegevens in, en plaats een review pas als de klant dat goed vindt.
