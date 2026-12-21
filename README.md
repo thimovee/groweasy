@@ -84,6 +84,10 @@ GitHub Pages draait geen PHP. Het offerteformulier werkt daar dus niet.
 
 Schrijf links op de site als `pad('/contact/')`, uit `src/data/pad.ts`. Dan kloppen ze ook in de map `/groweasy/`.
 
+## Statistieken
+
+De bezoekcijfers komen van Cloudflare Web Analytics. De token staat in GitHub bij Settings > Secrets and variables > Actions, als `CLOUDFLARE_ANALYTICS_TOKEN`. Lokaal staat hij in `.env`, dat niet in de repo komt. Zonder token werkt de site gewoon, maar wordt er niets gemeten.
+
 ## Online zetten op een eigen domein
 
 Zet eerst in `src/data/site.ts` het `domein` op je eigen domein en `basis` op `/`.

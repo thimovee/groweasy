@@ -1,0 +1,10 @@
+---
+// Cloudflare Web Analytics, zonder cookies. De token staat niet in de code: lokaal komt hij
+// uit .env en op GitHub uit het secret CLOUDFLARE_ANALYTICS_TOKEN. Zonder token, en tijdens
+// `npm run dev`, wordt er niets gemeten.
+import { CLOUDFLARE_ANALYTICS_TOKEN as token } from 'astro:env/server';
+---
+
+{import.meta.env.PROD && token && (
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })}></script>
+)}

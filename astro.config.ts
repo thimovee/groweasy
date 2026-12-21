@@ -1,5 +1,5 @@
 import sitemap from '@astrojs/sitemap';
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import { site } from './src/data/site';
 import { controleerGegevens } from './src/integraties/controleer-gegevens';
 
@@ -14,8 +14,13 @@ export default defineConfig({
   compressHTML: true,
   // De CSS is klein. In de pagina zelf verschijnt de site sneller.
   build: { inlineStylesheets: 'always' },
-  // Alleen bestanden en scripts van de site zelf mogen laden. Gebruik je later een
-  // formulierdienst of statistieken van een ander domein, zet dat domein er dan hier bij.
+  env: {
+    schema: {
+      CLOUDFLARE_ANALYTICS_TOKEN: envField.string({ context: 'server', access: 'public', optional: true }),
+    },
+  },
+  // Alleen bestanden en scripts van de site zelf mogen laden, plus de statistieken van
+  // Cloudflare. Gebruik je later een formulierdienst, zet dat domein dan bij form-action.
   security: {
     csp: {
       directives: [
@@ -24,8 +29,11 @@ export default defineConfig({
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",
-        "require-trusted-types-for 'script'",
+        "connect-src 'self' https://cloudflareinsights.com",
       ],
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com/beacon.min.js'],
+      },
     },
   },
   integrations: [
