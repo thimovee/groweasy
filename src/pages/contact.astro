@@ -45,8 +45,7 @@ import Basis from '../layouts/Basis.astro';
 <style>
 .metmaker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--r-6) clamp(var(--r-6),6vw,var(--r-9));align-items:center}
 .hallo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:var(--r-5);align-items:center}
-/* De uitsnede toont het gezicht en laat de opdruk op de trui weg. */
-.hallo :global(img){width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover;object-position:top;border-radius:var(--hoek)}
+.hallo :global(img){width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:var(--hoek)}
 .hallo h2{font-size:var(--t-kop4);line-height:1.2}
 .hallo a{white-space:nowrap}
 .hallo p{margin-top:var(--r-2);font-size:var(--t-basis)}
