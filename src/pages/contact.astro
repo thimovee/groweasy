@@ -15,7 +15,7 @@ import Basis from '../layouts/Basis.astro';
       </div>
       {maker && (
         <div class="hallo">
-          <Image src={maker.foto} alt={`Foto van ${maker.naam}`} loading="eager" />
+          <Image src={maker.foto} alt={`Foto van ${maker.naam}`} widths={[132, 200, 264]} sizes="(max-width: 1000px) 96px, 132px" loading="eager" />
           <div>
             <h2>Je krijgt antwoord van {maker.naam.split(' ')[0]}</h2>
             <p>Liever meteen overleggen? Bel <a href={telLink}>{site.telefoon}</a>.</p>

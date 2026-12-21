@@ -11,7 +11,17 @@ import { pad } from '../data/pad';
     <div class="binnen">
       <h1>Je aanvraag is nog niet verstuurd</h1>
       <p class="lead"><Fragment set:html="<!--FOUT-->" />Ga terug naar het formulier en probeer het opnieuw.<Fragment set:html="<!--/FOUT-->" /></p>
-      <div class="knoppen"><a class="knop" href={pad('/contact/')} onclick="if(history.length>1){history.back();return false}">Terug naar het formulier</a></div>
+      <div class="knoppen"><a class="knop" href={pad('/contact/')} data-terug>Terug naar het formulier</a></div>
     </div>
   </section>
 </Basis>
+
+<script>
+  // Terug in de geschiedenis, zodat het ingevulde formulier bewaard blijft.
+  document.querySelector('[data-terug]')?.addEventListener('click', (e) => {
+    if (history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>

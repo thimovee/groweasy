@@ -14,6 +14,20 @@ export default defineConfig({
   compressHTML: true,
   // De CSS is klein. In de pagina zelf verschijnt de site sneller.
   build: { inlineStylesheets: 'always' },
+  // Alleen bestanden en scripts van de site zelf mogen laden. Gebruik je later een
+  // formulierdienst of statistieken van een ander domein, zet dat domein er dan hier bij.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "require-trusted-types-for 'script'",
+      ],
+    },
+  },
   integrations: [
     sitemap({ filter: (pagina) => !nietInSitemap.includes(new URL(pagina).pathname) }),
     controleerGegevens(),

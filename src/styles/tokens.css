@@ -13,7 +13,29 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* Reserveletters met dezelfde maten. Zo verspringt er niets als het echte lettertype binnenkomt. */
+@font-face {
+  font-family: 'Gabarito reserve';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 400 900;
+  size-adjust: 93.36%;
+  ascent-override: 100.68%;
+  descent-override: 27.85%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Sans reserve';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400 700;
+  size-adjust: 102.51%;
+  ascent-override: 94.63%;
+  descent-override: 24.39%;
+  line-gap-override: 0%;
+}
 :root {
+  --font-kop: Gabarito, 'Gabarito reserve', 'Trebuchet MS', sans-serif;
+  --font-tekst: 'Instrument Sans', 'Instrument Sans reserve', system-ui, sans-serif;
+
   color-scheme: light;
 
   /* Kleuren */

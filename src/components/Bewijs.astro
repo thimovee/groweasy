@@ -8,7 +8,7 @@ import { maker, reviews } from '../data/bewijs';
     <div class="binnen">
       {maker && (
         <div class="maker">
-          <Image src={maker.foto} alt={`Foto van ${maker.naam}`} width={440} height={440} />
+          <Image src={maker.foto} alt={`Foto van ${maker.naam}`} widths={[220, 330, 440]} sizes="220px" />
           <div><h2>Je krijgt {maker.naam.split(' ')[0]} aan de lijn</h2><p class="lead">{maker.tekst}</p></div>
         </div>
       )}

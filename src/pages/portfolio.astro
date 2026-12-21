@@ -14,7 +14,6 @@ const voorbeelden = projecten.filter(({ data }) => data.voorbeeld);
     <div class="binnen">
       <h1>Dit kun je verwachten voor {euro(prijzen.website)}</h1>
       <p class="lead">Bij elk voorbeeld lees je welke vraag de ondernemer heeft en hoe de website die oplost.</p>
-      {voorbeelden.length > 0 && <p class="melding">{voorbeelden.length === projecten.length ? 'Deze bedrijven zijn fictief.' : 'Een deel van deze bedrijven is fictief.'} We laten ermee zien wat we kunnen maken.</p>}
     </div>
   </section>
 
