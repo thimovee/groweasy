@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import OfferteFormulier from '../components/OfferteFormulier.astro';
+import { maker } from '../data/bewijs';
+import { mailLink, site, telLink } from '../data/site';
+import Basis from '../layouts/Basis.astro';
+---
+
+<Basis titel="Gratis offerte aanvragen | Grow Easy" omschrijving="Vraag een gratis en vrijblijvende offerte aan voor je website. Je krijgt binnen één werkdag antwoord.">
+  <section class="paginakop">
+    <div class:list={['binnen', maker && 'metmaker']}>
+      <div>
+        <h1>Gratis offerte aanvragen</h1>
+        <p class="lead">Vul in wat je weet. Binnen één werkdag krijg je antwoord met een vaste prijs, of een vraag als we iets missen.</p>
+      </div>
+      {maker && (
+        <div class="hallo">
+          <Image src={maker.foto} alt={`Foto van ${maker.naam}`} loading="eager" />
+          <div>
+            <h2>Je krijgt antwoord van {maker.naam.split(' ')[0]}</h2>
+            <p>Liever meteen overleggen? Bel <a href={telLink}>{site.telefoon}</a>.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="binnen contact"><OfferteFormulier />
+      <aside>
+        <div>
+          <h2>Wat gebeurt er daarna?</h2><ol class="volg">
+            <li>We lezen je aanvraag en mailen of bellen je binnen één werkdag.</li>
+            <li>Je krijgt een offerte met een vaste prijs. Die is gratis en je zit nergens aan vast.</li>
+            <li>Ga je akkoord, dan plannen we het eerste gesprek en gaan we aan de slag.</li></ol></div>
+        <div>
+          <h2>Liever direct contact?</h2>
+          <address>Bel <a href={telLink}>{site.telefoon}</a><br>Mail <a href={mailLink}>{site.email}</a><br>{site.openingstijden}<br><br>{site.naam}<br>{site.adres.straat}<br>{site.adres.postcode} {site.adres.plaats}<br>KVK {site.kvk}</address>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Basis>
+
+<style>
+.metmaker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--r-6) clamp(var(--r-6),6vw,var(--r-9));align-items:center}
+.hallo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:var(--r-5);align-items:center}
+/* De uitsnede toont het gezicht en laat de opdruk op de trui weg. */
+.hallo :global(img){width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover;object-position:top;border-radius:var(--hoek)}
+.hallo h2{font-size:var(--t-kop4);line-height:1.2}
+.hallo a{white-space:nowrap}
+.hallo p{margin-top:var(--r-2);font-size:var(--t-basis)}
+@media(max-width:1000px){.hallo{grid-template-columns:96px minmax(0,1fr);gap:var(--r-4);align-items:start}}
+@media(max-width:860px){.metmaker{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--r-7) clamp(var(--r-6),6vw,var(--r-9));align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.volg{margin:var(--r-4) 0 0;padding-left:1.3em;display:grid;gap:var(--r-3)}.volg::marker{font-weight:700}
+aside{display:grid;gap:var(--r-6)}
+aside h2{font-size:var(--t-kop4)}
+address{margin-top:var(--r-3)}
+</style>

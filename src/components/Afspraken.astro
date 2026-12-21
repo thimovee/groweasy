@@ -1,0 +1,48 @@
+---
+import { pad } from '../data/pad';
+// Neemt de grootste twijfels weg, vlak voordat de bezoeker gaat rekenen.
+// Dit zijn beloften: laat hier alleen staan wat je waarmaakt.
+const afspraken = [
+  {
+    twijfel: '“Straks wordt het toch duurder.”',
+    afspraak: 'Vaste prijs, vooraf op papier',
+    uitleg: 'Kost iets extra, dan hoor je dat voordat we beginnen. Niet achteraf op de factuur.',
+  },
+  {
+    twijfel: '“Wat als ik het niks vind?”',
+    afspraak: 'Je kijkt twee keer mee',
+    uitleg: 'Je ziet eerst de homepage. Er zitten twee correctierondes in de prijs.',
+  },
+  {
+    twijfel: '“Dan zit ik eraan vast.”',
+    afspraak: 'Per maand opzegbaar',
+    uitleg: 'Hosting en onderhoud kies je zelf. Na betaling is de website van jou en neem je hem mee als je gaat.',
+  },
+  {
+    twijfel: '“Ik heb hier geen verstand van.”',
+    afspraak: 'Dat hoeft ook niet',
+    uitleg: 'Jij vertelt wat je doet. Wij maken er goede teksten van en regelen de techniek.',
+  },
+];
+---
+
+<section class="band donker">
+  <div class="binnen">
+    <div class="kop"><h2>Dit spreken we met je af</h2></div>
+    <ul class="afspraken">
+      {afspraken.map(({ twijfel, afspraak, uitleg }) => (
+        <li><p class="twijfel">{twijfel}</p><h3>{afspraak}</h3><p>{uitleg}</p></li>
+      ))}
+    </ul>
+    <div class="knoppen"><a class="knop" href={pad('/contact/')}>Gratis offerte aanvragen</a></div>
+  </div>
+</section>
+
+<style>
+.afspraken{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(var(--r-6),6vw,var(--r-9))}
+.afspraken li{border-top:1px solid var(--lijn-donker);padding-block:var(--r-5) var(--r-6)}
+.twijfel{color:var(--blos);margin-bottom:var(--r-2)}
+.afspraken h3{color:var(--boter);font-size:var(--t-kop3);margin-bottom:var(--r-2)}
+.knoppen{margin-top:var(--r-2)}
+@media(max-width:760px){.afspraken{grid-template-columns:minmax(0,1fr)}}
+</style>

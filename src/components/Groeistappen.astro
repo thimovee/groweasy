@@ -1,0 +1,62 @@
+---
+import Blad from './Blad.astro';
+import Knol from './Knol.astro';
+---
+
+<section>
+  <div class="groei blos">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Een radijs is in vier weken klaar. Je website ook.</h2>
+        <p class="lead">Je ziet elke week iets nieuws. De vier weken gaan in zodra we je teksten en foto’s hebben.</p>
+      </div>
+    </div>
+  </div>
+  <div class="donker">
+    <div class="stapband">
+      <ol class="stappen binnen">
+        <li>
+        <svg viewBox="0 0 240 216" aria-hidden="true"><path fill="var(--blos)" d="M0 0h240v121H0z"/><path fill="var(--biet)" d="M-1 120h242v97H-1z"/><ellipse cx="120" cy="146" rx="9" ry="12" fill="var(--boter)" transform="rotate(24 120 146)"/><path d="M112 168c-10 4-18 3-26 8M130 172c10 2 14 8 24 8" stroke="var(--lijn-donker)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <div><b>Week 1</b><h3>We leren je bedrijf kennen</h3><p>Een gesprek van een half uur. Daarna weet je wat we gaan maken en wat we van je nodig hebben.</p></div>
+        </li>
+        <li>
+        <svg viewBox="0 0 240 216" aria-hidden="true"><path fill="var(--blos)" d="M0 0h240v121H0z"/><path fill="var(--biet)" d="M-1 120h242v97H-1z"/><path d="M120 172c-2-12 2-22 0-32V96" stroke="var(--steel)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M120 98C98 98 88 86 88 72c18-2 32 8 32 26Z" fill="var(--loof-licht)"/><path d="M120 98c22 0 32-12 32-26-18-2-32 8-32 26Z" fill="var(--loof)"/></svg>
+        <div><b>Week 2</b><h3>Je ziet het ontwerp</h3><p>Je krijgt de homepage te zien en zegt wat er anders moet. Daarna werken we de rest uit.</p></div>
+        </li>
+        <li>
+        <svg viewBox="0 0 240 216" aria-hidden="true"><path fill="var(--blos)" d="M0 0h240v121H0z"/><path fill="var(--biet)" d="M-1 120h242v97H-1z"/>
+          <Blad x={114} y={124} hoek={-36} schaal={0.72} />
+          <Blad x={126} y={124} hoek={36} schaal={0.72} />
+          <Blad x={120} y={122} schaal={0.84} tint="licht" />
+          <g transform="translate(60 40) scale(0.2)"><Knol id="knol-week-3" /></g>
+        </svg>
+        <div><b>Week 3</b><h3>Wij bouwen</h3><p>Alle vijf pagina’s, goed leesbaar op telefoon, tablet en computer.</p></div>
+        </li>
+        <li>
+        <svg viewBox="0 0 240 216" aria-hidden="true"><path fill="var(--blos)" d="M0 0h240v121H0z"/><path fill="var(--biet)" d="M-1 120h242v97H-1z"/>
+          <Blad x={108} y={124} hoek={-48} schaal={0.86} />
+          <Blad x={132} y={124} hoek={48} schaal={0.86} />
+          <Blad x={113} y={122} hoek={-21} schaal={1} />
+          <Blad x={127} y={122} hoek={21} schaal={1} />
+          <Blad x={120} y={120} schaal={1.03} tint="licht" />
+          <g transform="translate(0 -48) scale(0.4)"><Knol id="knol-week-4" /></g>
+        </svg>
+        <div><b>Week 4</b><h3>Je site staat online</h3><p>Jij kijkt alles na, wij zetten hem live en houden hem draaiend als je dat wilt.</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.groei{padding-top:clamp(var(--r-8),8vw,var(--r-9))}.groei .kop{margin:0;padding-bottom:var(--r-6)}
+.stapband{overflow:clip;padding-bottom:clamp(var(--r-8),8vw,var(--r-9))}
+.stappen{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stappen li{position:relative}.stappen svg{width:100%;position:relative}
+/* lucht loopt door tot de schermrand */
+.stappen li:first-child::before{content:"";position:absolute;top:0;left:-50vw;width:200vw;padding-top:50%;background:var(--blos)}
+.stappen div{padding:var(--r-3) var(--r-5) 0 0}
+.stappen b{display:block;color:var(--boter);font-weight:600}
+.stappen h3{margin:var(--r-1) 0 var(--r-2)}
+@media(max-width:760px){.stapband{padding-top:var(--r-6)}.stappen li:first-child::before{display:none}.stappen{grid-template-columns:minmax(0,1fr);gap:var(--r-5)}.stappen li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--r-4);align-items:start}.stappen div{padding:0}.stappen svg{border-radius:var(--hoek)}}
+</style>

@@ -1,0 +1,61 @@
+---
+import { menu } from '../data/menu';
+import Logo from './Logo.astro';
+import { pad } from '../data/pad';
+
+const huidig = Astro.url.pathname;
+---
+
+<header class="top">
+  <div class="binnen">
+    <Logo />
+    <button class="menuknop" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Hoofdmenu">
+      {menu.map(({ naam, url }) => <a href={pad(url)} aria-current={huidig === pad(url) ? 'page' : undefined}>{naam}</a>)}
+    </nav>
+    <a class="knop" href={pad('/contact/')}>Gratis offerte</a>
+  </div>
+</header>
+
+<script>
+  // Zonder JavaScript ontbreekt de klasse 'js' en staan de links gewoon open.
+  const menu = document.querySelector<HTMLElement>('.menu');
+  const knop = document.querySelector<HTMLButtonElement>('.menuknop');
+
+  if (menu && knop) {
+    document.documentElement.classList.add('js');
+    const zet = (open: boolean) => {
+      menu.classList.toggle('open', open);
+      knop.setAttribute('aria-expanded', String(open));
+    };
+    knop.addEventListener('click', () => zet(!menu.classList.contains('open')));
+    menu.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a')) zet(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        zet(false);
+        knop.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--wit);border-bottom:1px solid var(--lijn)}
+.top .binnen{display:flex;align-items:center;gap:var(--r-2) var(--r-5);min-height:72px}
+.menu{display:flex;gap:var(--r-1) var(--r-5)}
+.menu a{color:var(--biet);text-decoration:none;font-weight:600;padding:var(--r-3) 0}
+.menu a:hover{color:var(--radijs-d)}
+.menu a[aria-current]{box-shadow:inset 0 -3px var(--radijs)}
+.top .knop{min-height:46px;padding:var(--r-2) var(--r-4);font-size:var(--t-basis);white-space:nowrap}
+.menuknop{-webkit-user-select:none;user-select:none;display:none;min-height:46px;padding:var(--r-2) var(--r-4);background:none;border:2px solid var(--rand);border-radius:var(--hoek);color:inherit;font:700 var(--t-basis) Gabarito,sans-serif;cursor:pointer}
+@media(max-width:900px){
+ :global(.js) .menuknop{display:block}
+ .top .binnen{flex-wrap:wrap;gap:var(--r-2) var(--r-3);padding-block:var(--r-3);min-height:66px}
+ .menu{order:9;width:100%;flex-direction:column;gap:0;padding-bottom:var(--r-2)}
+ :global(.js) .menu:not(.open){display:none}
+ .menu a{padding:var(--r-3) 0;border-top:1px solid var(--lijn);font-size:var(--t-basis)}
+}
+@media(max-width:420px){.top .knop{padding:var(--r-2) var(--r-3);font-size:var(--t-klein)}.menuknop{padding:var(--r-2) var(--r-3);font-size:var(--t-klein)}}
+</style>

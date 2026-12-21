@@ -1,0 +1,21 @@
+---
+import { pad } from '../data/pad';
+interface Props {
+  titel: string;
+  tekst: string;
+}
+const { titel, tekst } = Astro.props;
+---
+
+<section class="band roze slot">
+  <div class="binnen">
+    <div><h2>{titel}</h2><p class="lead">{tekst}</p></div>
+    <a class="knop" href={pad('/contact/')}>Gratis offerte aanvragen</a>
+  </div>
+</section>
+
+<style>
+.slot .binnen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--r-5) var(--r-7);align-items:center}
+.slot p{margin-top:var(--r-3)}
+@media(max-width:760px){.slot .binnen{grid-template-columns:minmax(0,1fr);justify-items:start}}
+</style>

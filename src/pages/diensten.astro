@@ -1,0 +1,141 @@
+---
+import OfferteBlok from '../components/OfferteBlok.astro';
+import { euro, prijzen } from '../data/prijzen';
+import Basis from '../layouts/Basis.astro';
+import { pad } from '../data/pad';
+---
+
+<Basis titel="Website, hosting en onderhoud voor ondernemers | Grow Easy" omschrijving="Een website van vijf pagina’s, hosting en onderhoud. Lees per dienst wat je krijgt, wat er niet bij zit en wat het kost.">
+  <section class="paginakop">
+    <div class="binnen">
+      <h1>Bouwen, online zetten en bijhouden</h1>
+      <p class="lead">Drie diensten die je samen of los kunt afnemen. Per dienst lees je wat je krijgt en wat er niet bij zit.</p>
+    </div>
+  </section>
+
+  <section class="dienst">
+    <div class="binnen twee">
+      <div>
+        <h2>Website van vijf pagina’s</h2>
+        <p>Een complete bedrijfswebsite met een eigen ontwerp. Geschikt als je wilt laten zien wat je doet en klanten contact met je moeten opnemen.</p>
+        <div class="prijs">{euro(prijzen.website)}<small>eenmalig, exclusief btw</small></div>
+        <div class="knoppen"><a class="knop" href={pad('/contact/')}>Gratis offerte aanvragen</a></div>
+      </div>
+      <div class="stapel">
+        <div>
+          <h3>Dit krijg je</h3>
+          <ul class="vink">
+            <li>Vijf pagina’s, bijvoorbeeld home, diensten, projecten, over ons en contact</li>
+            <li>Een ontwerp in jouw kleuren en met jouw logo</li>
+            <li>Contactformulier dat in je mailbox aankomt</li>
+            <li>Goed leesbaar op telefoon, tablet en computer</li>
+            <li>Paginatitels en omschrijvingen voor Google</li>
+            <li>Twee correctierondes</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Dit zit er niet bij</h3>
+          <ul class="vink niet">
+            <li>Webshop, boekingssysteem of ledengedeelte</li>
+            <li>Fotografie en een nieuw logo</li>
+            <li>Een systeem om zelf pagina’s te bewerken; wijzigingen doen wij</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dienst blos">
+    <div class="binnen twee">
+      <div>
+        <h2>Hosting</h2>
+        <p>Hosting is de plek op internet waar je website staat. Zonder hosting is je site niet te bereiken. Je kunt het bij ons onderbrengen of je eigen hosting houden.</p>
+        <div class="prijs">{euro(prijzen.hosting)}<small>per maand, exclusief btw</small></div>
+      </div>
+      <div>
+        <h3>Dit krijg je</h3>
+        <ul class="vink">
+          <li>Een snelle server die dag en nacht aanstaat</li>
+          <li>Beveiligde verbinding, het slotje in de adresbalk</li>
+          <li>Elke dag een back-up</li>
+          <li>Hulp bij het koppelen van je domeinnaam</li>
+          <li>Per maand opzegbaar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dienst">
+    <div class="binnen twee">
+      <div>
+        <h2>Onderhoud</h2>
+        <p>Een website is nooit helemaal af. Je tijden veranderen, je krijgt een nieuwe collega, een foto is verouderd. Met onderhoud stuur je een mailtje en is het geregeld.</p>
+        <div class="prijs">{euro(prijzen.onderhoud)}<small>per maand, exclusief btw</small></div>
+      </div>
+      <div class="stapel">
+        <div>
+          <h3>Dit krijg je</h3>
+          <ul class="vink">
+            <li>Kleine wijzigingen in tekst en beeld, tot een half uur per maand</li>
+            <li>Updates en controle op storingen</li>
+            <li>Maandelijkse test van je contactformulier</li>
+            <li>Eén vast aanspreekpunt voor vragen</li>
+            <li>Per maand opzegbaar</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Dit zit er niet bij</h3>
+          <ul class="vink niet">
+            <li>Nieuwe pagina’s of een nieuw ontwerp. Daarvoor krijg je vooraf een prijs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band donker">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Wie doet wat?</h2>
+        <p>Jij levert de kennis over je bedrijf. De rest nemen we van je over.</p>
+      </div>
+      <div class="twee">
+        <div>
+          <h3>Jij</h3>
+          <ul class="vink">
+            <li>Beantwoordt onze vragenlijst</li>
+            <li>Stuurt je logo en foto’s</li>
+            <li>Kijkt twee keer mee en zegt wat er anders moet</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wij</h3>
+          <ul class="vink">
+            <li>Ordenen en redigeren je teksten</li>
+            <li>Ontwerpen en bouwen de pagina’s</li>
+            <li>Regelen hosting, beveiliging en livegang</li>
+            <li>Houden alles bij als je onderhoud afneemt</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Meer nodig dan vijf pagina’s?</h2>
+        <p>Extra pagina’s, een kleine webshop, online afspraken of een tweede taal kunnen ook. Vertel wat je zoekt, dan krijg je vooraf een vaste prijs.</p>
+      </div>
+      <div class="knoppen strak"><a class="knop rand" href={pad('/prijzen/')}>Bekijk de prijzen</a></div>
+    </div>
+  </section>
+
+  <OfferteBlok titel="Binnen één werkdag weet je waar je aan toe bent" tekst="Je krijgt een vaste prijs, of een vraag als we iets missen." />
+</Basis>
+
+<style>
+.dienst{padding-block:clamp(var(--r-7),6vw,var(--r-9))}.dienst .prijs{margin-top:var(--r-5)}
+.stapel{display:grid;gap:var(--r-6)}
+.strak{margin-top:0}
+</style>

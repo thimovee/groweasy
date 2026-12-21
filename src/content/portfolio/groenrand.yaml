@@ -1,0 +1,12 @@
+naam: "Hoveniersbedrijf Groenrand"
+volgorde: 4
+voorbeeld: true
+afbeelding: ../../assets/projecten/groenrand.png
+vraag: "Een hovenier wil minder kleine klusjes en meer complete tuinen."
+keuze: "Projecten staan centraal, met per tuin de oppervlakte en de werkzaamheden. Zo melden zich mensen die weten wat ze kunnen verwachten."
+paginas:
+  - Home
+  - Tuinaanleg
+  - Onderhoud
+  - Projecten
+  - Contact

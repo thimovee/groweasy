@@ -1,0 +1,24 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  naam: string;
+  afbeelding: ImageMetadata;
+  /** Hoe breed het scherm op de pagina staat, voor de juiste bestandsgrootte. */
+  sizes: string;
+}
+const { naam, afbeelding, sizes } = Astro.props;
+---
+
+<div class="scherm">
+  <div class="balk" aria-hidden="true"><i></i><i></i><i></i></div>
+  <Image src={afbeelding} alt={`Homepage van de website voor ${naam}`} widths={[400, 640, 800, 1200, 1600]} sizes={sizes} />
+</div>
+
+<style>
+.scherm{border-radius:var(--hoek);overflow:hidden;border:2px solid var(--biet);background:var(--biet)}
+.balk{height:22px;background:var(--biet);display:flex;gap:var(--r-1);align-items:center;padding-left:var(--r-3)}
+.balk i{width:7px;height:7px;border-radius:50%;background:var(--wit);opacity:.55}
+.scherm :global(img){width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:top}
+</style>

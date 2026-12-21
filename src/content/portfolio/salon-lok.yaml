@@ -1,0 +1,13 @@
+naam: "Salon Lok"
+volgorde: 2
+voorbeeld: true
+afbeelding: ../../assets/projecten/salon-lok.png
+samenvatting: "De afspraakknop staat op elke pagina in beeld."
+vraag: "Klanten willen ’s avonds op de bank een afspraak maken, als de salon dicht is."
+keuze: "Eén knop naar de online agenda, op elke pagina op dezelfde plek. Prijzen staan als tekst op de site, niet in een foto of pdf."
+paginas:
+  - Home
+  - Behandelingen en prijzen
+  - Team
+  - Foto’s
+  - Afspraak

@@ -1,0 +1,12 @@
+naam: "Fietsenmaker De Spaak"
+volgorde: 6
+voorbeeld: true
+afbeelding: ../../assets/projecten/de-spaak.png
+vraag: "In de winkel staat de telefoon niet stil, terwijl er fietsen op de brug hangen."
+keuze: "Klanten melden hun reparatie aan met een kort formulier. De prijzen van veelvoorkomende reparaties staan op de site."
+paginas:
+  - Home
+  - Reparaties en prijzen
+  - Fietsen
+  - Over de winkel
+  - Reparatie melden

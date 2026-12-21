@@ -1,0 +1,35 @@
+---
+import { mailLink, site } from '../data/site';
+import '../styles/lees.css';
+import Basis from '../layouts/Basis.astro';
+---
+
+<Basis titel="Privacyverklaring | Grow Easy" omschrijving="Welke gegevens Grow Easy verzamelt via deze website, waarvoor en hoe lang.">
+  <section class="paginakop">
+    <div class="binnen">
+      <h1>Privacyverklaring</h1>
+      <p class="lead">Welke gegevens we van je krijgen en wat we ermee doen.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="binnen lees">
+      <h2 class="eerste">Wat we verzamelen</h2>
+      <p>Vul je het offerteformulier in, dan krijgen we je naam, bedrijfsnaam, e-mailadres en wat je verder invult, zoals je telefoonnummer.</p>
+      <h2>Waarvoor</h2>
+      <p>We gebruiken deze gegevens alleen om je vraag te beantwoorden en een offerte te maken. We verkopen ze niet en sturen je geen nieuwsbrief.</p>
+      <h2>Hoe lang</h2>
+      <p>Word je geen klant, dan verwijderen we je aanvraag na uiterlijk een jaar. Word je klant, dan bewaren we wat nodig is voor de samenwerking en onze administratie.</p>
+      <h2>Wie erbij kan</h2>
+      <p>Alleen Grow Easy en de partijen die onze e-mail en hosting verzorgen.</p>
+      <h2>Cookies</h2>
+      <p>Deze website plaatst geen volgcookies. De keuze die je bij de prijzen maakt, onthoudt je browser tot je het tabblad sluit, zodat je die niet opnieuw hoeft in te vullen.</p>
+      <h2>Je rechten</h2>
+      <p>Je mag je gegevens inzien, laten aanpassen of laten verwijderen. Mail naar <a href={mailLink}>{site.email}</a>. Kom je er met ons niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+    </div>
+  </section>
+</Basis>
+
+<style>
+.lees .eerste{margin-top:0}
+</style>

@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import JsonLd from '../components/JsonLd.astro';
+import { site } from '../data/site';
+import '../styles/lees.css';
+import Basis from './Basis.astro';
+import { pad } from '../data/pad';
+
+interface Props {
+  artikel: CollectionEntry<'blog'>;
+  /** Het artikel waar we onderaan naar verwijzen. */
+  leesOok?: CollectionEntry<'blog'>;
+}
+const { artikel, leesOok } = Astro.props;
+const { titel, omschrijving, datum } = artikel.data;
+// Google kapt titels af rond de 60 tekens. Dan is de vraag belangrijker dan onze naam.
+const metNaam = `${titel} | ${site.naam}`;
+const paginatitel = metNaam.length <= 60 ? metNaam : titel;
+---
+
+<Basis titel={paginatitel} omschrijving={omschrijving} type="article">
+  <JsonLd
+    slot="head"
+    data={{
+      '@type': 'BlogPosting',
+      headline: titel,
+      description: omschrijving,
+      inLanguage: 'nl',
+      datePublished: datum.toISOString().slice(0, 10),
+      author: { '@type': 'Organization', name: site.naam },
+      mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    }}
+  />
+  <article>
+    <div class="paginakop"><div class="binnen lees"><h1>{titel}</h1></div></div>
+    <div class="binnen lees band">
+      <slot />
+      <aside class="blokje"><h2>Wat kost jouw website?</h2><p>Reken het zelf uit op de <a href={pad('/prijzen/')}>prijzenpagina</a>, of laat ons een offerte maken met een vaste prijs.</p><div class="knoppen"><a class="knop" href={pad('/contact/')}>Gratis offerte aanvragen</a></div></aside>
+      {leesOok && <p class="ook">Lees ook: <a href={pad(`/blog/${leesOok.id}/`)}>{leesOok.data.titel}</a></p>}
+    </div>
+  </article>
+</Basis>
+
+<style>
+/* De eerste alinea van een artikel is de inleiding. */
+.lees > :global(p:first-child){font-size:var(--t-lead);line-height:1.55}
+.ook{margin-top:var(--r-6)}
+</style>

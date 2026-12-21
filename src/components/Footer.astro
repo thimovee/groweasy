@@ -1,0 +1,46 @@
+---
+import { alleArtikelen } from '../data/collecties';
+import { menu } from '../data/menu';
+import { mailLink, site, telLink } from '../data/site';
+import Logo from './Logo.astro';
+import { pad } from '../data/pad';
+
+const artikelen = (await alleArtikelen()).slice(0, 4);
+const jaar = new Date().getFullYear();
+---
+
+<footer class="voet">
+  <div class="binnen">
+    <div class="kol">
+      <div><Logo /><p>{site.omschrijving}</p></div>
+      <nav aria-label="Pagina’s">
+        <h2>{site.naam}</h2>
+        <ul>{menu.map(({ naam, url }) => <li><a href={pad(url)}>{naam}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Blog">
+        <h2>Handig om te lezen</h2>
+        <ul>
+          {artikelen.map((a) => <li><a href={pad(`/blog/${a.id}/`)}>{a.data.titel}</a></li>)}
+          <li><a href={pad('/blog/')}>Alle artikelen</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <address><a href={telLink}>{site.telefoon}</a><br><a href={mailLink}>{site.email}</a><br>KVK {site.kvk}</address>
+      </div>
+    </div>
+    <div class="klein"><span>© {jaar} {site.naam}</span><a href={pad('/privacy/')}>Privacyverklaring</a><span>Prijzen zijn exclusief btw</span></div>
+  </div>
+</footer>
+
+<style>
+.voet{background:var(--biet);color:var(--wit);padding-block:var(--r-8) var(--r-6)}
+.voet .kol{display:grid;grid-template-columns:1.4fr 1fr 1.5fr 1.1fr;gap:var(--r-6)}
+.voet h2{font-size:var(--t-basis);letter-spacing:0;margin-bottom:var(--r-3)}.voet ul{list-style:none;margin:0;padding:0}
+.voet :global(a){color:var(--wit);display:inline-block;padding:var(--r-1) 0;text-decoration-color:var(--rand)}
+.voet :global(.logo){display:flex;margin-bottom:var(--r-3)}
+.voet .klein{border-top:1px solid var(--lijn-donker);margin-top:var(--r-6);padding-top:var(--r-5);font-size:var(--t-klein);color:var(--blos);display:flex;flex-wrap:wrap;gap:var(--r-1) var(--r-5)}
+@media(max-width:860px){.voet .kol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.voet .kol{grid-template-columns:minmax(0,1fr)}}
+.voet .klein a{padding:0}
+</style>

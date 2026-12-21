@@ -1,0 +1,14 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { pad } from '../data/pad';
+---
+
+<Basis titel="Pagina niet gevonden | Grow Easy" omschrijving="Deze pagina bestaat niet." noindex>
+  <section class="paginakop">
+    <div class="binnen">
+      <h1>Deze pagina bestaat niet</h1>
+      <p class="lead">Misschien is het adres veranderd of zit er een typefout in.</p>
+      <div class="knoppen"><a class="knop" href={pad('/')}>Naar de homepage</a><a class="knop rand" href={pad('/prijzen/')}>Bekijk de prijzen</a></div>
+    </div>
+  </section>
+</Basis>

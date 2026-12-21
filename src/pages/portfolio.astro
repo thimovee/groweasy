@@ -1,0 +1,49 @@
+---
+import OfferteBlok from '../components/OfferteBlok.astro';
+import ProjectScherm from '../components/ProjectScherm.astro';
+import { alleProjecten } from '../data/collecties';
+import { euro, prijzen } from '../data/prijzen';
+import Basis from '../layouts/Basis.astro';
+
+const projecten = await alleProjecten();
+const voorbeelden = projecten.filter(({ data }) => data.voorbeeld);
+---
+
+<Basis titel="Voorbeelden van websites voor kleine bedrijven | Grow Easy" omschrijving="Zes voorbeelden van websites met vijf pagina’s: voor een schilder, kapsalon, bakkerij, hovenier, boekhouder en fietsenmaker.">
+  <section class="paginakop">
+    <div class="binnen">
+      <h1>Dit kun je verwachten voor {euro(prijzen.website)}</h1>
+      <p class="lead">Bij elk voorbeeld lees je welke vraag de ondernemer heeft en hoe de website die oplost.</p>
+      {voorbeelden.length > 0 && <p class="melding">{voorbeelden.length === projecten.length ? 'Deze bedrijven zijn fictief.' : 'Een deel van deze bedrijven is fictief.'} We laten ermee zien wat we kunnen maken.</p>}
+    </div>
+  </section>
+
+  <section class="binnen cases">
+      {projecten.map(({ data }) => (
+        <article class="case">
+          <ProjectScherm naam={data.naam} afbeelding={data.afbeelding} sizes="(max-width: 760px) 100vw, 650px" />
+          <div>
+            <h2>{data.naam}</h2>
+            <dl>
+              <div><dt>De vraag</dt><dd>{data.vraag}</dd></div>
+              <div><dt>Onze keuze</dt><dd>{data.keuze}</dd></div>
+              <div><dt>De vijf pagina’s</dt><dd>{data.paginas.join(', ')}</dd></div>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </section>
+
+  <OfferteBlok titel="Laat ons meedenken over jouw vijf pagina’s" tekst="Vertel wat je doet. Je krijgt binnen één werkdag antwoord." />
+</Basis>
+
+<style>
+.cases{padding-block:clamp(var(--r-4),3vw,var(--r-7))}
+.case{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--r-6) clamp(var(--r-6),5vw,var(--r-8));align-items:center;padding-block:clamp(var(--r-6),5vw,var(--r-8))}
+.case+.case{border-top:1px solid var(--lijn)}
+.case:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.case:nth-child(even) :global(.scherm){order:2}
+.case h2{font-size:var(--t-kop3)}.case dl{margin:var(--r-4) 0 0;display:grid;gap:var(--r-3)}
+.case dt{font-weight:700}.case dd{margin:0}
+@media(max-width:760px){.case,.case:nth-child(even){grid-template-columns:minmax(0,1fr)}.case:nth-child(even) :global(.scherm){order:0}}
+.melding{background:var(--boter);border-radius:var(--hoek);padding:var(--r-4) var(--r-4);margin-top:var(--r-5);max-width:66ch}
+</style>

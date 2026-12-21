@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import { alleArtikelen } from '../../data/collecties';
+import Artikel from '../../layouts/Artikel.astro';
+
+export async function getStaticPaths() {
+  const artikelen = await alleArtikelen();
+  return artikelen.map((artikel, i) => ({
+    params: { slug: artikel.id },
+    // Onderaan verwijzen we naar het volgende artikel, en vanaf het laatste weer naar het eerste.
+    props: { artikel, leesOok: artikelen.length > 1 ? artikelen[(i + 1) % artikelen.length] : undefined },
+  }));
+}
+const { artikel, leesOok } = Astro.props;
+const { Content } = await render(artikel);
+---
+
+<Artikel artikel={artikel} leesOok={leesOok}><Content /></Artikel>

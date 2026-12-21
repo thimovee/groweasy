@@ -1,0 +1,82 @@
+---
+import { compleet, euro, prijzen } from '../data/prijzen';
+import { pad } from '../data/pad';
+---
+
+<div class="reken">
+  <fieldset class="keuzes">
+    <legend>Stel je pakket samen</legend>
+    <div class="keuze vast"><svg viewBox="0 0 26 26" width="26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="var(--radijs)"/><path d="M7 13l4 5 8-10" stroke="var(--wit)" stroke-width="3" fill="none"/></svg><span><b>Website</b><span>Vijf pagina’s, ontworpen, gebouwd en online gezet</span></span><b>{euro(prijzen.website)}</b></div>
+    <label class="keuze"><input type="checkbox" data-keuze="hosting" checked><span><b>Hosting</b><span>Je site staat op een snelle, beveiligde server</span></span><b>{euro(prijzen.hosting)} p/m</b></label>
+    <label class="keuze"><input type="checkbox" data-keuze="onderhoud" checked><span><b>Onderhoud</b><span>Updates, controle en kleine wijzigingen</span></span><b>{euro(prijzen.onderhoud)} p/m</b></label>
+  </fieldset>
+  <div class="som">
+    <dl>
+      <div><dt>Eenmalig</dt><dd>{euro(prijzen.website)}</dd></div>
+      <div><dt>Per maand</dt><dd data-uit="maand">{euro(compleet.maand)}</dd></div>
+      <div class="groot"><dt>Totaal in het eerste jaar</dt><dd data-uit="eersteJaar">{euro(compleet.eersteJaar)}</dd></div>
+      <div><dt>Elk jaar daarna</dt><dd data-uit="later">{euro(compleet.later)}</dd></div>
+    </dl>
+    <p class="sr" role="status" data-melding></p>
+    <a class="knop" href={pad('/contact/')}>Gratis offerte voor dit pakket</a>
+    <small>Exclusief btw en domeinnaam. Hosting en onderhoud zijn per maand opzegbaar.</small>
+  </div>
+</div>
+
+<script>
+  import { bereken, euro } from '../data/prijzen';
+
+  for (const blok of document.querySelectorAll('.reken')) {
+    const aan = (naam: string) =>
+      blok.querySelector<HTMLInputElement>(`[data-keuze=${naam}]`)?.checked ?? false;
+
+    const reken = () => {
+      const hosting = aan('hosting');
+      const onderhoud = aan('onderhoud');
+      for (const [naam, bedrag] of Object.entries(bereken({ hosting, onderhoud }))) {
+        const veld = blok.querySelector(`[data-uit=${naam}]`);
+        if (veld) veld.textContent = euro(bedrag);
+      }
+      return hosting && onderhoud ? 'compleet' : hosting ? 'hosting' : onderhoud ? 'onderhoud' : 'website';
+    };
+
+    blok.addEventListener('change', () => {
+      reken();
+      // Schermlezers horen na een wijziging één volledige zin.
+      const t = bereken({ hosting: aan('hosting'), onderhoud: aan('onderhoud') });
+      const melding = blok.querySelector('[data-melding]');
+      if (melding) {
+        melding.textContent = `Per maand ${euro(t.maand)}. Totaal in het eerste jaar ${euro(t.eersteJaar)}. Elk jaar daarna ${euro(t.later)}.`;
+      }
+    });
+    // Het offerteformulier leest deze keuze uit (zie OfferteFormulier.astro).
+    blok.querySelector('.knop')?.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem('ge-keuze', reken());
+      } catch {
+        // Opslag staat uit in deze browser: de bezoeker kiest dan zelf in het formulier.
+      }
+    });
+    reken();
+  }
+</script>
+
+<style>
+.reken{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--r-6) clamp(var(--r-6),5vw,var(--r-8));align-items:stretch}
+.keuzes{display:grid;gap:var(--r-3);border:0;margin:0;padding:0}
+.keuzes legend{font-weight:700;margin-bottom:var(--r-3);padding:0}
+.keuze{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:var(--r-1) var(--r-4);padding:var(--r-4) var(--r-5);border:2px solid var(--rand);border-radius:var(--hoek);background:var(--wit);cursor:pointer;align-items:center}
+.keuze:has(:checked){border-color:var(--radijs)}
+.keuze:has(:focus-visible){outline:3px solid var(--biet);outline-offset:3px}
+.keuze{-webkit-user-select:none;user-select:none}
+.keuze.vast{cursor:default}
+.keuze input{width:24px;height:24px;margin:1px 0;accent-color:var(--radijs)}
+.keuze b{font:700 var(--t-lead)/1.3 Gabarito,sans-serif}.keuze>span:nth-child(2) span{display:block;color:var(--grijs);font-size:var(--t-klein);line-height:1.45}
+.som{background:var(--biet);color:var(--wit);border-radius:var(--hoek);padding:clamp(var(--r-5),3vw,var(--r-6));display:flex;flex-direction:column}
+.som dl{margin:0 0 var(--r-5);display:grid;gap:var(--r-4)}
+.som dl div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--r-4);border-bottom:1px solid var(--lijn-donker);padding-bottom:var(--r-4)}
+.som dt{line-height:1.35}.som dd{margin:0;font:700 var(--t-kop4)/1 Gabarito,sans-serif;white-space:nowrap}
+.som .groot dd{font-size:var(--t-kop2);font-weight:800;color:var(--boter)}
+.som .knop{margin-top:auto}.som small{margin-top:var(--r-4);font-size:var(--t-klein);color:var(--blos)}
+@media(max-width:760px){.reken{grid-template-columns:minmax(0,1fr)}}
+</style>

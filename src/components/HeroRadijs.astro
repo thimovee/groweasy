@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import scherm from '../assets/hero/scherm.png';
+import { euro, prijzen } from '../data/prijzen';
+import Blad from './Blad.astro';
+import Knol from './Knol.astro';
+import { pad } from '../data/pad';
+
+---
+
+<section class="hero">
+  <div class="binnen">
+    <div class="tekst">
+      <h1>Je website voor {euro(prijzen.website)}. De techniek doen wij.</h1>
+      <p class="lead">Voor ondernemers die online gevonden willen worden, zonder technisch gedoe of een offerte vol verrassingen. Binnen vier weken online.</p>
+      <div class="knoppen"><a class="knop" href={pad('/contact/')}>Gratis offerte aanvragen</a><a class="knop rand" href={pad('/prijzen/')}>Bekijk de prijzen</a></div>
+      <p class="gerust">Gratis en vrijblijvend. Antwoord binnen één werkdag.</p>
+    </div>
+    <div class="beeld">
+      <svg viewBox="0 0 600 640" aria-hidden="true">
+        <Blad x={262} y={420} hoek={-46} schaal={2.75} tint="midden" />
+        <Blad x={338} y={420} hoek={46} schaal={2.75} tint="midden" />
+        <Blad x={280} y={410} hoek={-20} schaal={3.35} />
+        <Blad x={322} y={410} hoek={21} schaal={3.35} />
+        <Blad x={300} y={400} schaal={3.45} tint="licht" />
+        <Knol id="knol-hero" />
+        <g stroke="var(--steel)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M182 470c-16 0-20-8-34-10M190 540c-20 6-24 14-44 16M418 470c16 0 20-8 34-10M410 540c20 6 24 14 44 16"/></g>
+      </svg>
+      <div class="venster">
+        <div class="balk" aria-hidden="true"><i></i><i></i><i></i></div>
+        <Image src={scherm} alt="Voorbeeld van een website die wij maken: de homepage van een hovenier, met een foto van een huis en tuin, een menu en een knop om een bezoek te plannen." widths={[280, 380, 480, 620, 940]} sizes="(max-width: 760px) 69vw, 460px" quality={65} loading="eager" fetchpriority="high" />
+      </div>
+      <p class="sr">Onder de grond, door ons geregeld:</p>
+      <ul class="techniek"><li>Hosting</li><li>Back-ups</li><li>Updates</li><li>Beveiliging</li></ul>
+    </div>
+    <dl class="feiten">
+      <div><dt>website, eenmalig</dt><dd>{euro(prijzen.website)}</dd></div>
+      <div><dt>hosting per maand</dt><dd>{euro(prijzen.hosting)}</dd></div>
+      <div><dt>onderhoud per maand</dt><dd>{euro(prijzen.onderhoud)}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+/* --w is de breedte van het tafereel. Die groeit mee met de hoogte van het scherm,
+   zodat de hele hero past zonder te scrollen. 73px is de hoogte van de header, --lucht de ruimte boven het tafereel. */
+.hero{--lucht:36px;--w:clamp(400px,min(47vw,(100svh - 73px - var(--lucht))/1.0667),600px);--grond:calc(var(--w)*.4);background:linear-gradient(to top,var(--biet) var(--grond),var(--blos) calc(var(--grond) + 1px))}
+.hero .binnen{display:grid;grid-template-columns:minmax(0,1fr) var(--w);grid-template-rows:1fr var(--grond);column-gap:var(--r-6)}
+.tekst{align-self:center;padding-block:var(--r-5)}
+.tekst .lead{margin-top:var(--r-4);max-width:46ch}
+.gerust{margin-top:var(--r-4);font-weight:600}
+.beeld{grid-column:2;grid-row:1/3;align-self:end;margin-top:var(--lucht);position:relative;width:var(--w);aspect-ratio:600/640;container-type:inline-size}
+.beeld svg{width:100%;height:auto}
+.venster{position:absolute;left:11.4cqw;width:77.2cqw;top:23.2cqw;height:43.7cqw;border:.8cqw solid var(--biet);border-radius:var(--hoek);overflow:hidden;background:var(--biet)}
+.venster :global(img){position:absolute;max-width:none;inset:4.6cqw 0 0;width:100%;height:calc(100% - 4.6cqw);object-fit:cover;object-position:top}
+.balk{height:4.6cqw;display:flex;gap:1.1cqw;align-items:center;padding-left:2cqw}
+.balk i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:var(--blos)}
+.techniek{list-style:none;margin:0;padding:0;font-weight:600;font-size:max(15px,3.6cqw);line-height:1.2;color:var(--wit)}
+.techniek li{position:absolute;top:76.7cqw;transform:translateY(-50%);right:77cqw}
+.techniek li:nth-child(even){right:auto;left:77cqw}
+.techniek li:nth-child(n+3){top:92.7cqw}
+.feiten{display:flex;flex-wrap:wrap;gap:var(--r-3) var(--r-6);align-items:center;color:var(--wit);margin:0}
+.feiten div{display:flex;flex-direction:column-reverse}
+.feiten dd{margin:0;font:800 var(--t-kop2)/1 Gabarito,sans-serif}
+.feiten dt{font-size:var(--t-klein);margin-top:var(--r-2);color:var(--blos)}
+@media(min-width:761px) and (max-height:700px){
+ .tekst{padding-block:var(--r-2)}.tekst h1{font-size:clamp(2.2rem,4.2vw,3.1rem)}
+ .tekst .lead{margin-top:var(--r-3);font-size:var(--t-basis)}.tekst .knoppen{margin-top:var(--r-4)}.gerust{margin-top:var(--r-3)}
+}
+@media(max-width:760px){
+ .hero{--w:min(100vw - 40px,480px);background:linear-gradient(to top,var(--biet) calc(var(--grond) + 118px),var(--blos) calc(var(--grond) + 119px))}
+ .hero .binnen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 118px}
+ .tekst{padding-block:var(--r-6) var(--r-3)}
+ .tekst .knoppen{margin-top:var(--r-5);gap:var(--r-3)}.tekst .knop{padding-inline:var(--r-4)}
+ .beeld{grid-column:1;grid-row:2;justify-self:center;margin-top:var(--r-5)}
+ .feiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--r-3);align-items:start;align-content:start;padding-top:var(--r-4)}
+ .feiten dt{font-size:var(--t-klein);line-height:1.3}
+}
+</style>

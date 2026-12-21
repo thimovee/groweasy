@@ -1,0 +1,57 @@
+/* Basisstijl en bouwstenen die op meerdere pagina's terugkomen. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wit);color:var(--biet);font:var(--t-basis)/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.prijs,.logo{font-family:Gabarito,"Trebuchet MS",sans-serif;text-wrap:balance;margin:0}
+h1{font-size:var(--t-kop1);line-height:1.03;font-weight:800;letter-spacing:-.02em}
+h2{font-size:var(--t-kop2);line-height:1.08;font-weight:700;letter-spacing:-.015em}
+h3{font-size:var(--t-kop4);line-height:1.2;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}p:last-child{margin-bottom:0}
+a{color:var(--radijs-d);text-underline-offset:.18em}
+svg,img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--biet);outline-offset:3px;border-radius:var(--hoek-klein)}
+.donker :focus-visible,.roze :focus-visible{outline-color:var(--boter)}
+.binnen{width:min(1200px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(var(--r-8),8vw,var(--r-9))}
+.blos{background:var(--blos)}
+.donker{background:var(--biet);color:var(--wit)}
+.roze{background:var(--radijs);color:var(--wit)}
+.donker a:not(.knop),.roze a:not(.knop){color:inherit}
+.lead{font-size:var(--t-lead);line-height:1.55}
+.kop{max-width:720px;margin-bottom:clamp(var(--r-6),4vw,var(--r-7))}.kop p{margin-top:var(--r-4)}
+
+/* Alleen voor schermlezers */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--wit);padding:var(--r-3) var(--r-4)}
+
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:var(--r-3) var(--r-5);border:2px solid transparent;border-radius:var(--hoek);background:var(--radijs);color:var(--wit);font:700 var(--t-basis)/1.2 Gabarito,sans-serif;text-decoration:none;cursor:pointer}
+.knop,summary{-webkit-user-select:none;user-select:none}
+:where(a,.knop,summary,input,select,textarea){transition:color .15s ease-out,background-color .15s ease-out,border-color .15s ease-out}
+.knop:hover{background:var(--radijs-d)}
+.knop.rand{background:transparent;color:var(--biet);border-color:var(--biet)}.knop.rand:hover{background:var(--biet);color:var(--wit)}
+.roze .knop{background:var(--wit);color:var(--radijs-d)}.roze :where(a,.knop,summary,input,select,textarea){transition:color .15s ease-out,background-color .15s ease-out,border-color .15s ease-out}
+.knop:hover{background:var(--boter);color:var(--biet)}
+.knoppen{display:flex;flex-wrap:wrap;gap:var(--r-3);margin-top:var(--r-5)}
+.vink{list-style:none;margin:0;padding:0;display:grid;gap:var(--r-3)}
+.vink li{padding-left:var(--r-6);position:relative}
+.vink li::before{content:"";position:absolute;left:3px;top:.42em;width:14px;height:7px;border:solid var(--radijs);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.donker .vink li::before{border-color:var(--boter)}
+.vink.niet li::before{width:14px;height:0;border-width:0 0 3px;top:.75em;transform:none;border-color:var(--grijs)}
+
+/* Kop van elke pagina, behalve de homepage */
+.paginakop{background:var(--blos);padding-block:clamp(var(--r-7),7vw,var(--r-9))}
+.paginakop .lead{margin-top:var(--r-4);max-width:60ch}
+
+.prijs{font-weight:800;font-size:var(--t-kop3);line-height:1;white-space:nowrap}
+.prijs small{display:block;font:400 var(--t-klein)/1.3 "Instrument Sans",sans-serif;margin-top:var(--r-2);color:var(--grijs)}
+.donker .prijs small{color:var(--blos)}
+
+/* Twee kolommen */
+.twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--r-6) clamp(var(--r-6),6vw,var(--r-9))}
+.twee h2+*,.twee h3+*{margin-top:var(--r-4)}
+@media(max-width:760px){.twee{grid-template-columns:minmax(0,1fr)}}
+
+address{font-style:normal}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

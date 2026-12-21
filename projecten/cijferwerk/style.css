@@ -1,0 +1,58 @@
+@font-face {
+  font-family: 'Albert Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/albert-sans-wght-400-800.woff2) format('woff2');
+}
+:root{--papier:#eaf7f5;--inkt:#12344d;--accent:#ff8a5c;--knop:#12344d;--knoptekst:#fff;--lijn:#b9dcd7;--rond:10px;--hoek:16px;--veld:10px;--kop:"Albert Sans";--tekst:"Albert Sans";--voet:#12344d;--voettekst:#eaf7f5}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--inkt);font:18px/1.6 var(--tekst),system-ui,sans-serif}
+h1,h2,h3{font-family:var(--kop),system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}h3{font-size:1.35rem;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}p:last-child{margin-bottom:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+.vak{padding-block:clamp(52px,7vw,96px)}
+.k2,.k3{display:grid;gap:32px clamp(24px,4vw,56px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vak h2+*,.vak h2+ul.lijst{margin-top:22px}
+h3+p{margin-top:8px}.k2{align-items:start}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:76px;padding-block:12px}
+.merk{font-family:var(--kop),sans-serif;font-size:1.6rem;text-decoration:none;margin-right:auto;line-height:1}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.top nav a{text-decoration:none;padding:6px 0;font-weight:600;font-size:1rem}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.knop{display:inline-block;border:0;background:var(--knop);color:var(--knoptekst);font:700 1.08rem/1.2 var(--tekst),sans-serif;padding:16px 26px;border-radius:var(--rond);text-decoration:none;cursor:pointer}
+.knop:hover{filter:brightness(1.15)}
+.kop{padding-block:clamp(44px,6vw,80px)}.kop h1{font-size:clamp(2.3rem,5vw,4rem)}.kop p{margin-top:16px;font-size:1.15rem}
+.foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--hoek)}
+figure{margin:0}figcaption{padding-top:12px}figcaption b{display:block;font-size:1.1rem}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--lijn);vertical-align:top}
+td:last-child,th:last-child{text-align:right;padding-right:0;font-weight:700;white-space:nowrap}
+caption{text-align:left;font:1.4rem/1.2 var(--kop),sans-serif;padding-bottom:10px}
+ul.lijst{margin:0;padding-left:1.1em;display:grid;gap:8px}
+form{display:grid;gap:18px;max-width:640px}label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:17px/1.4 var(--tekst),sans-serif;color:var(--veldtekst,var(--inkt));padding:13px 14px;border:2px solid var(--lijn);border-radius:var(--veld,8px);background:#fff;width:100%}
+textarea{min-height:120px}form .knop{justify-self:start}
+.gelukt{font-weight:700;margin:0}
+.voet{padding-block:44px;background:var(--voet);color:var(--voettekst)}.voet .w{display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between}
+.voet p{margin:0}.fictief{width:100%;font-size:.95rem;opacity:.85}
+@media(max-width:800px){.k2,.k3{grid-template-columns:minmax(0,1fr)}.merk{width:100%}.top nav{gap:2px 18px}.top .knop{padding:12px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Eigen vormgeving */
+h1,h2,.merk{font-weight:800;letter-spacing:-.035em}h3{font-weight:800}
+.merk::after{content:"";display:inline-block;width:.34em;height:.34em;background:#ff8a5c;border-radius:50%;margin-left:.12em}
+.hero{background:linear-gradient(#4cc2b2 0 calc(100% - 210px),#eaf7f5 0)}
+.hero .boven{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:44px 40px}
+.hero h1{font-size:clamp(2.9rem,6vw,5.2rem);line-height:.96}.hero .boven p{font-size:1.25rem;margin-top:20px;max-width:34ch}
+.hero img{border-radius:16px;height:285px;width:100%;object-fit:cover}
+.pakketten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pakketten article{background:#fff;border-radius:16px;padding:26px 28px 30px}.pakketten article:nth-child(2){background:#12344d;color:#fff}
+.pakketten .bedrag{font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 10px}.bedrag small{font-size:1rem;letter-spacing:0;font-weight:500}
+.kop{background:#4cc2b2}.wit{background:#fff}
+@media(max-width:800px){.hero .boven,.pakketten{grid-template-columns:minmax(0,1fr)}.hero{background:#4cc2b2;padding-bottom:32px}}

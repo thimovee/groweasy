@@ -1,0 +1,61 @@
+/* Huisstijl: kleuren en lettertypen.
+   Radijs hoofdkleur, Biet tekst en "onder de grond", Blos zachte achtergrond,
+   Boter spaarzaam accent, Loof alleen voor blad. */
+@font-face {
+  font-family: Gabarito;
+  src: url(/fonts/gabarito.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url(/fonts/instrument-sans.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+
+  /* Kleuren */
+  --biet: #35091f;        /* tekst en donkere vlakken */
+  --grijs: #6d4a59;       /* zachte tekst */
+  --radijs: #d3124a;      /* knoppen */
+  --radijs-d: #a90b39;    /* links, en knoppen onder de muis */
+  --rand: #947984;        /* rand van knoppen, velden en kaarten */
+  --lijn: #ecccd4;        /* scheidingslijn */
+  --lijn-donker: #6d3a51; /* scheidingslijn op Biet */
+  --blos: #ffe1e6;        /* zacht vlak, en zachte tekst op Biet */
+  --boter: #ffd36b;       /* accent op Biet */
+  --wit: #fff;
+
+  /* Alleen voor de tekening van de radijs en het logo */
+  --loof-licht: #5fae5c;
+  --loof: #3f8f4a;
+  --loof-d: #2c6d38;
+  --nerf: #a9d39a;
+  --steel: #ff9db4;
+
+  /* Lettergroottes */
+  --t-klein: .95rem;
+  --t-basis: 1.0625rem;
+  --t-lead: 1.2rem;
+  --t-kop4: 1.4rem;
+  --t-kop3: clamp(1.6rem, 2.6vw, 2rem);
+  --t-kop2: clamp(1.8rem, 3.3vw, 2.6rem);
+  --t-kop1: clamp(2.3rem, 4.7vw, 3.6rem);
+
+  /* Afstanden */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --r-4: 16px;
+  --r-5: 24px;
+  --r-6: 32px;
+  --r-7: 48px;
+  --r-8: 64px;
+  --r-9: 96px;
+
+  /* Hoeken */
+  --hoek: 8px;
+  --hoek-klein: 4px;
+}

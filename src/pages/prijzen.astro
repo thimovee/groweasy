@@ -1,0 +1,91 @@
+---
+import JsonLd from '../components/JsonLd.astro';
+import OfferteBlok from '../components/OfferteBlok.astro';
+import Rekenhulp from '../components/Rekenhulp.astro';
+import Vragen from '../components/Vragen.astro';
+import { compleet, euro, prijzen } from '../data/prijzen';
+import { prijsVragen } from '../data/vragen';
+import Basis from '../layouts/Basis.astro';
+
+const titel = `Prijzen: website ${euro(prijzen.website)}, hosting ${euro(prijzen.hosting)}, onderhoud ${euro(prijzen.onderhoud)}`;
+const faq = {
+  '@type': 'FAQPage',
+  mainEntity: prijsVragen.map(({ vraag, antwoord }) => ({
+    '@type': 'Question',
+    name: vraag,
+    acceptedAnswer: { '@type': 'Answer', text: antwoord },
+  })),
+};
+---
+
+<Basis titel={titel} omschrijving="Alle prijzen van Grow Easy op één pagina. Reken direct uit wat je website kost in het eerste jaar en daarna.">
+  <JsonLd slot="head" data={faq} />
+  <section class="paginakop">
+    <div class="binnen">
+      <h1>Wat je website kost</h1>
+      <p class="lead">Je betaalt één keer voor de bouw en daarna alleen voor wat je zelf kiest. Alle bedragen zijn exclusief btw en domeinnaam.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="binnen"><Rekenhulp /></div>
+  </section>
+
+  <section class="band blos">
+    <div class="binnen twee">
+      <div>
+        <h2>Welke combinatie past bij je?</h2>
+        <p>Neem hosting en onderhoud samen voor {euro(compleet.maand)} per maand als je er geen omkijken naar wilt hebben.</p>
+        <p>Heb je al hosting of iemand in de buurt die je site bijhoudt? Dan is de losse website genoeg.</p>
+      </div>
+      <div>
+        <div>
+          <h3>Altijd inbegrepen</h3>
+          <ul class="vink">
+            <li>Vaste prijs, vooraf op papier</li>
+            <li>Twee correctierondes</li>
+            <li>Livegang, ook op je bestaande hosting</li>
+            <li>De website is na betaling van jou</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Wat kan er nog bij komen?</h2>
+      </div>
+      <table class="tabel">
+        <thead>
+          <tr><th>Onderdeel</th><th>Prijs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Domeinnaam. Heb je er al een, dan gebruiken we die.</td><td>Kosten registratie</td></tr>
+          <tr><td>Extra pagina’s</td><td>Vaste prijs vooraf</td></tr>
+          <tr><td>Webshop, afspraken of tweede taal</td><td>Vaste prijs vooraf</td></tr>
+          <tr><td>Grote wijzigingen na livegang</td><td>Vaste prijs vooraf</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band aansluitend">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Vragen over de kosten</h2>
+      </div>
+      <Vragen vragen={prijsVragen} />
+    </div>
+  </section>
+
+  <OfferteBlok titel="Leg deze prijs vast in een offerte" tekst="De offerte is gratis en je zit nergens aan vast." />
+</Basis>
+
+<style>
+.tabel{width:100%;border-collapse:collapse}
+.tabel th,.tabel td{text-align:left;padding:var(--r-4) var(--r-3) var(--r-4) 0;border-bottom:1px solid var(--lijn);vertical-align:top}
+.tabel th:last-child,.tabel td:last-child{text-align:right;padding-right:0;white-space:nowrap;font-weight:700}
+.aansluitend{padding-top:0}
+</style>

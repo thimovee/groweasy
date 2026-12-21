@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+import { pad } from '../data/pad';
+---
+
+<form action={pad('/verstuur.php')} method="post">
+<label class="veld half" for="naam"><span>Je naam</span><input id="naam" name="naam" type="text" required autocomplete="name" maxlength="200"></label><label class="veld half" for="bedrijf"><span>Bedrijfsnaam</span><input id="bedrijf" name="bedrijf" type="text" required autocomplete="organization" maxlength="200"></label>
+<label class="veld half" for="email"><span>E-mailadres</span><input id="email" name="email" type="email" required autocomplete="email" maxlength="200"></label><label class="veld half" for="telefoon"><span>Telefoon <small>(niet verplicht)</small></span><input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="40"></label>
+<label class="veld" for="wens"><span>Wat heb je nodig?</span><select id="wens" name="wens" required><option value="">Maak een keuze</option><option value="compleet">Website met hosting en onderhoud</option><option value="hosting">Website met hosting</option><option value="onderhoud">Website met onderhoud</option><option value="website">Alleen de website</option><option value="anders">Iets anders of weet ik nog niet</option></select></label>
+<label class="veld" for="huidig"><span>Je huidige website <small>(als je die hebt)</small></span><input id="huidig" name="huidig" type="text" inputmode="url" maxlength="200"></label>
+<label class="veld" for="bericht"><span>Wat doet je bedrijf en wat wil je met je website?</span><textarea id="bericht" name="bericht" required maxlength="5000"></textarea></label>
+<div class="val" aria-hidden="true"><label>Laat dit leeg <input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<label class="akkoord" for="akkoord"><input id="akkoord" name="akkoord" type="checkbox" value="ja" required><span>{site.naam} mag deze gegevens gebruiken om te antwoorden. Lees de <a href={pad('/privacy/')}>privacyverklaring</a>.</span></label>
+<div><button class="knop" type="submit">Gratis offerte aanvragen</button><p class="gerust">Gratis en vrijblijvend. Je gegevens gebruiken we alleen om te antwoorden en een offerte te maken.</p></div></form>
+
+<script>
+  // Vult de combinatie in die de bezoeker bij de rekenhulp koos.
+  const wens = document.querySelector<HTMLSelectElement>('#wens');
+  try {
+    const keuze = sessionStorage.getItem('ge-keuze');
+    if (wens && keuze) wens.value = keuze;
+  } catch {
+    // Opslag staat uit in deze browser: de bezoeker kiest zelf.
+  }
+</script>
+
+<style>
+.gerust{margin-top:var(--r-4);font-size:var(--t-klein);color:var(--grijs)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--r-4)}
+form>*{grid-column:1/-1}form>.half{grid-column:auto}
+@media(max-width:560px){form>.half{grid-column:1/-1}}
+label.veld{display:grid;gap:var(--r-2);font-weight:600}
+.veld small{font-weight:400;font-size:var(--t-klein);color:var(--grijs)}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:50px;padding:var(--r-3) var(--r-4);font:var(--t-basis)/1.4 "Instrument Sans",sans-serif;color:inherit;background:var(--wit);border:2px solid var(--rand);border-radius:var(--hoek)}
+textarea{min-height:130px;resize:vertical}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:3px solid var(--biet);outline-offset:1px;border-color:var(--radijs)}
+.akkoord{display:flex;gap:var(--r-3);font-size:var(--t-basis)}.akkoord input{flex:none;width:24px;height:24px;accent-color:var(--radijs)}
+.val{position:absolute;left:-9999px}
+</style>

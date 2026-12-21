@@ -1,0 +1,18 @@
+---
+// Eén radijsblad. Wordt gebruikt in de hero en in de groeistappen.
+interface Props {
+  x: number;
+  y: number;
+  hoek?: number;
+  schaal: number;
+  tint?: 'licht' | 'midden' | 'donker';
+}
+const { x, y, hoek = 0, schaal, tint = 'donker' } = Astro.props;
+const [kleur, schaduw] = {
+  licht: ['var(--loof-licht)', 'var(--loof)'],
+  midden: ['var(--loof)', 'var(--loof-d)'],
+  donker: ['var(--loof)', 'var(--loof-d)'],
+}[tint];
+---
+
+<g transform={`translate(${x} ${y}) rotate(${hoek}) scale(${schaal})`}><path d="M0 0V-60" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"/><path d="M0-28C-9-33-16-39-12-46-24-46-29-57-22-64-36-74-30-104 0-112 30-104 36-74 22-64 29-57 24-46 12-46 16-39 9-33 0-28Z" fill={kleur}/><path d="M0-28C9-33 16-39 12-46 24-46 29-57 22-64 36-74 30-104 0-112Z" fill={schaduw} opacity=".55"/><path d="M0-30V-98M0-62l-12-9M0-62l12-9M0-80l-11-8M0-80l11-8" stroke="var(--nerf)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>

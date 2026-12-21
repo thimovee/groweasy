@@ -1,0 +1,9 @@
+---
+// De radijs zelf. Elke knol op een pagina heeft een eigen id nodig voor de uitsnede.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<defs><clipPath id={id}><path d="M300 402c92 0 128 40 128 88 0 54-62 74-104 94-12 8-18 24-24 56-6-32-12-48-24-56-42-20-104-40-104-94 0-48 36-88 128-88Z"/></clipPath></defs><g clip-path={`url(#${id})`}><path fill="var(--radijs)" d="M160 390h280v260H160z"/><path fill="var(--radijs-d)" d="M340 390c40 60 20 140-40 200h160V390z"/><path fill="var(--wit)" d="M150 560c90 18 210 18 300 0v100H150z"/><path fill="var(--blos)" d="M322 568c50-3 90-5 130-10v90H300c10-30 18-60 22-80z"/><path d="M204 500c-4-26 8-46 30-58" stroke="var(--steel)" stroke-width="13" stroke-linecap="round" fill="none"/></g>

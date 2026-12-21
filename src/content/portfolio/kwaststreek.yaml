@@ -1,0 +1,13 @@
+naam: "Schildersbedrijf Kwaststreek"
+volgorde: 1
+voorbeeld: true
+afbeelding: ../../assets/projecten/kwaststreek.png
+samenvatting: "Bezoekers vragen direct vanaf de homepage een prijs aan."
+vraag: "Een schilder krijgt veel telefoontjes met dezelfde vragen: wat kost het en wanneer kun je?"
+keuze: "Voor- en na-foto’s staan bovenaan. Het aanvraagformulier vraagt meteen om vierkante meters en foto’s, zodat terugbellen minder tijd kost."
+paginas:
+  - Home
+  - Binnenwerk
+  - Buitenwerk
+  - Projecten
+  - Prijsaanvraag

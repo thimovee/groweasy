@@ -1,0 +1,13 @@
+naam: "Bakkerij Korenmaat"
+volgorde: 3
+voorbeeld: true
+afbeelding: ../../assets/projecten/korenmaat.png
+samenvatting: "Openingstijden en bestellen zonder te zoeken."
+vraag: "De meeste bezoekers willen twee dingen weten: zijn jullie open en hebben jullie het nog?"
+keuze: "Openingstijden staan bovenaan, ook op je telefoon. Bestellen gaat via een kort formulier in plaats van een complete webshop."
+paginas:
+  - Home
+  - Assortiment
+  - Bestellen
+  - Over de bakkerij
+  - Contact

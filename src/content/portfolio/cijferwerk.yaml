@@ -1,0 +1,12 @@
+naam: "Administratiekantoor Cijferwerk"
+volgorde: 5
+voorbeeld: true
+afbeelding: ../../assets/projecten/cijferwerk.png
+vraag: "Zzp’ers vinden een boekhouder al snel duur of ingewikkeld en haken af."
+keuze: "Drie pakketten met een vaste maandprijs en uitleg zonder vaktermen. Op elke pagina kun je een kennismaking plannen."
+paginas:
+  - Home
+  - Pakketten
+  - Voor zzp
+  - Over ons
+  - Kennismaken

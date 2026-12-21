@@ -1,0 +1,126 @@
+---
+import Afspraken from '../components/Afspraken.astro';
+import Bewijs from '../components/Bewijs.astro';
+import Groeistappen from '../components/Groeistappen.astro';
+import HeroRadijs from '../components/HeroRadijs.astro';
+import JsonLd from '../components/JsonLd.astro';
+import OfferteBlok from '../components/OfferteBlok.astro';
+import ProjectScherm from '../components/ProjectScherm.astro';
+import Rekenhulp from '../components/Rekenhulp.astro';
+import Vragen from '../components/Vragen.astro';
+import { alleProjecten } from '../data/collecties';
+import { euro, prijzen } from '../data/prijzen';
+import { site } from '../data/site';
+import { algemeneVragen } from '../data/vragen';
+import Basis from '../layouts/Basis.astro';
+import { pad } from '../data/pad';
+
+const projecten = (await alleProjecten()).filter(({ data }) => data.samenvatting).slice(0, 3);
+const titel = `Website laten maken voor ${euro(prijzen.website)} | Grow Easy`;
+const omschrijving = `Website van 5 pagina’s voor ${euro(prijzen.website)}, met hosting en onderhoud vanaf ${euro(Math.min(prijzen.hosting, prijzen.onderhoud))} per maand. Vaste prijzen en geen technisch gedoe. Vraag een gratis offerte aan.`;
+const bedrijf = {
+  '@type': 'ProfessionalService',
+  name: site.naam,
+  url: site.url,
+  email: site.email,
+  telephone: site.telefoonInternationaal,
+  areaServed: 'NL',
+  description: site.omschrijving,
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: 'Website van 5 pagina’s',
+      price: String(prijzen.website),
+      priceCurrency: 'EUR',
+    },
+  ],
+};
+---
+
+<Basis titel={titel} omschrijving={omschrijving}>
+  <JsonLd slot="head" data={bedrijf} />
+  <HeroRadijs />
+
+  <section class="band">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Jouw klant ziet de website. Wij zorgen voor alles eronder.</h2>
+      </div>
+      <div class="rijen">
+        <div class="rij">
+          <h3>Website van vijf pagina’s</h3>
+          <p>Een eigen ontwerp dat past bij je bedrijf. Duidelijk voor je bezoekers en goed leesbaar op een telefoon.</p>
+          <div class="prijs">{euro(prijzen.website)}<small>eenmalig</small></div>
+        </div>
+        <div class="rij">
+          <h3>Hosting</h3>
+          <p>De plek waar je website staat. Snel, met een beveiligde verbinding en dagelijkse back-ups.</p>
+          <div class="prijs">{euro(prijzen.hosting)}<small>per maand</small></div>
+        </div>
+        <div class="rij">
+          <h3>Onderhoud</h3>
+          <p>Nieuwe openingstijden of een andere foto? Stuur een mailtje en wij passen het aan. Updates doen we vanzelf.</p>
+          <div class="prijs">{euro(prijzen.onderhoud)}<small>per maand</small></div>
+        </div>
+      </div>
+      <div class="knoppen"><a class="knop rand" href={pad('/diensten/')}>Lees wat je precies krijgt</a></div>
+    </div>
+  </section>
+
+  <Groeistappen />
+
+  <section class="band">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Zo kan jouw website eruitzien</h2>
+          {projecten.some(({ data }) => data.voorbeeld) && <p>De bedrijven hieronder zijn fictief. We laten ermee zien wat je voor {euro(prijzen.website)} kunt verwachten.</p>}</div>
+      <div class="werk">
+          {projecten.map(({ data }) => (
+            <article>
+              <ProjectScherm naam={data.naam} afbeelding={data.afbeelding} sizes="(max-width: 680px) 100vw, 380px" />
+              <h3>{data.naam}</h3>
+              <p>{data.samenvatting}</p>
+            </article>
+          ))}
+        </div>
+      <div class="knoppen"><a class="knop rand" href={pad('/portfolio/')}>Bekijk alle voorbeelden</a></div>
+    </div>
+  </section>
+
+  <Bewijs />
+
+  <Afspraken />
+
+  <section class="band blos">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Reken zelf uit wat het kost</h2>
+        <p class="lead">Dezelfde bedragen staan straks in je offerte.</p>
+      </div>
+      <Rekenhulp />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="binnen">
+      <div class="kop">
+        <h2>Vragen over prijs en werkwijze</h2>
+      </div>
+      <Vragen vragen={algemeneVragen} />
+    </div>
+  </section>
+
+  <OfferteBlok titel="Vraag een vaste prijs voor jouw website" tekst="Vul het formulier in. Je krijgt binnen één werkdag antwoord en zit nergens aan vast." />
+</Basis>
+
+<style>
+.rijen{display:grid}
+.rij{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:var(--r-3) var(--r-6);padding-block:var(--r-6);border-top:2px solid var(--biet);align-items:baseline}
+.rij h3{font-size:var(--t-kop3)}
+@media(max-width:760px){.rij{grid-template-columns:minmax(0,1fr) auto}.rij>p{grid-column:1/-1;grid-row:2}}
+
+.werk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--r-6) var(--r-6)}
+.werk h3{margin:var(--r-4) 0 var(--r-2)}.werk p{color:var(--grijs)}
+@media(max-width:900px){.werk{gap:var(--r-6) var(--r-4)}}
+@media(max-width:680px){.werk{grid-template-columns:minmax(0,1fr)}}
+</style>
