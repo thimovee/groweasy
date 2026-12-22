@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+---
+
+<aside class="demobalk" aria-label="Over deze website"><p>Dit is een demowebsite. {site.naam} is een voorbeeld en neemt geen opdrachten aan.</p></aside>
+
+<style>
+.demobalk{background:var(--boter);color:var(--biet);font-size:var(--t-klein);font-weight:600;line-height:1.35;text-align:center;padding:var(--r-2) var(--r-4)}
+.demobalk p{max-width:none}
+/* De hero houdt hier rekening mee, zodat hij op het scherm blijft passen. */
+:global(:root){--balk:37px}
+</style>

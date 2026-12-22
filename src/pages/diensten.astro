@@ -1,4 +1,5 @@
 ---
+import Kruimelpad from '../components/Kruimelpad.astro';
 import OfferteBlok from '../components/OfferteBlok.astro';
 import { euro, prijzen } from '../data/prijzen';
 import Basis from '../layouts/Basis.astro';
@@ -8,6 +9,7 @@ import { pad } from '../data/pad';
 <Basis titel="Website, hosting en onderhoud voor ondernemers | Grow Easy" omschrijving="Een website van vijf pagina’s, hosting en onderhoud. Lees per dienst wat je krijgt, wat er niet bij zit en wat het kost.">
   <section class="paginakop">
     <div class="binnen">
+      <Kruimelpad hier="Diensten" />
       <h1>Bouwen, online zetten en bijhouden</h1>
       <p class="lead">Drie diensten die je samen of los kunt afnemen. Per dienst lees je wat je krijgt en wat er niet bij zit.</p>
     </div>

@@ -1,4 +1,5 @@
 ---
+import Kruimelpad from '../components/Kruimelpad.astro';
 import JsonLd from '../components/JsonLd.astro';
 import OfferteBlok from '../components/OfferteBlok.astro';
 import Rekenhulp from '../components/Rekenhulp.astro';
@@ -22,6 +23,7 @@ const faq = {
   <JsonLd slot="head" data={faq} />
   <section class="paginakop">
     <div class="binnen">
+      <Kruimelpad hier="Prijzen" />
       <h1>Wat je website kost</h1>
       <p class="lead">Je betaalt één keer voor de bouw en daarna alleen voor wat je zelf kiest. Alle bedragen zijn exclusief btw en domeinnaam.</p>
     </div>

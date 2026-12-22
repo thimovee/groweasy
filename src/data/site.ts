@@ -5,6 +5,18 @@ const domein = 'thimovee.github.io';
 const basis = '/groweasy/';
 
 export const site = {
+  /**
+   * true = voorbeeldsite. Er staat dan een demobalk boven elke pagina en Google krijgt geen
+   * bedrijfsgegevens. Zet dit pas op false als Grow Easy echt klanten aanneemt.
+   */
+  demo: true as boolean,
+  /**
+   * Mogen zoekmachines de site tonen? false = noindex op elke pagina en geen sitemap.
+   * Met demo: false stopt de build zolang er invulgegevens staan of het formulier niet werkt.
+   */
+  indexeren: true as boolean,
+  /** De code uit de metatag die Google Search Console geeft. Leeg = geen metatag. */
+  googleVerificatie: '' as string,
   naam: 'Grow Easy',
   domein,
   basis,

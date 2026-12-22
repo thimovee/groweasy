@@ -1,3 +1,6 @@
 /* Leestekst: artikelen en de privacyverklaring */
 .lees{max-width:700px;margin-inline:auto}.lees h2{font-size:var(--t-kop3);margin:1.6em 0 .5em}.lees li{margin-bottom:.5em}
 .lees .blokje{background:var(--blos);border-radius:var(--hoek);padding:var(--r-5);margin-top:var(--r-7)}.lees .blokje h2{margin-top:0}
+.lees table{width:100%;border-collapse:collapse;margin-block:var(--r-5)}
+.lees th,.lees td{hyphens:auto;overflow-wrap:break-word;text-align:left;vertical-align:top;padding:var(--r-3) var(--r-3) var(--r-3) 0;border-bottom:1px solid var(--lijn)}
+@media(max-width:400px){.lees table{font-size:var(--t-klein)}.lees th,.lees td{padding-right:var(--r-2)}}

@@ -1,4 +1,5 @@
 ---
+import Kruimelpad from '../components/Kruimelpad.astro';
 import OfferteBlok from '../components/OfferteBlok.astro';
 import ProjectScherm from '../components/ProjectScherm.astro';
 import { alleProjecten } from '../data/collecties';
@@ -12,6 +13,7 @@ const voorbeelden = projecten.filter(({ data }) => data.voorbeeld);
 <Basis titel="Voorbeelden van websites voor kleine bedrijven | Grow Easy" omschrijving="Zes voorbeelden van websites met vijf pagina’s: voor een schilder, kapsalon, bakkerij, hovenier, boekhouder en fietsenmaker.">
   <section class="paginakop">
     <div class="binnen">
+      <Kruimelpad hier="Portfolio" />
       <h1>Dit kun je verwachten voor {euro(prijzen.website)}</h1>
       <p class="lead">Bij elk voorbeeld lees je welke vraag de ondernemer heeft en hoe de website die oplost.</p>
     </div>

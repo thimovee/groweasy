@@ -12,9 +12,12 @@
     "astro": "astro",
     "check": "astro check",
     "schermafbeeldingen": "node scripts/schermafbeeldingen.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
+    "artikelafbeeldingen": "node scripts/artikelafbeeldingen.mjs",
     "deelafbeelding": "node scripts/deelafbeelding.mjs"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2"
   },

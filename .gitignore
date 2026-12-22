@@ -16,6 +16,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# werkbestanden voor SEO, niet openbaar
+seo/
+
 # environment variables
 .env
 .env.production

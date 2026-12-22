@@ -44,7 +44,7 @@ import { pad } from '../data/pad';
 <style>
 /* --w is de breedte van het tafereel. Die groeit mee met de hoogte van het scherm,
    zodat de hele hero past zonder te scrollen. 73px is de hoogte van de header, --lucht de ruimte boven het tafereel. */
-.hero{--lucht:36px;--w:clamp(400px,min(47vw,(100svh - 73px - var(--lucht))/1.0667),600px);--grond:calc(var(--w)*.4);background:linear-gradient(to top,var(--biet) var(--grond),var(--blos) calc(var(--grond) + 1px))}
+.hero{--lucht:36px;--w:clamp(400px,min(47vw,(100svh - 73px - var(--balk, 0px) - var(--lucht))/1.0667),600px);--grond:calc(var(--w)*.4);background:linear-gradient(to top,var(--biet) var(--grond),var(--blos) calc(var(--grond) + 1px))}
 .hero .binnen{display:grid;grid-template-columns:minmax(0,1fr) var(--w);grid-template-rows:1fr var(--grond);column-gap:var(--r-6)}
 .tekst{align-self:center;padding-block:var(--r-5)}
 .tekst .lead{margin-top:var(--r-4);max-width:46ch}

@@ -1,34 +1,48 @@
 ---
+import Kruimelpad from '../../components/Kruimelpad.astro';
 import OfferteBlok from '../../components/OfferteBlok.astro';
 import { alleArtikelen } from '../../data/collecties';
 import Basis from '../../layouts/Basis.astro';
+import { clusters } from '../../data/clusters';
 import { pad } from '../../data/pad';
 
 const artikelen = await alleArtikelen();
+const groepen = Object.entries(clusters)
+  .map(([cluster, naam]) => ({ naam, artikelen: artikelen.filter(({ data }) => data.cluster === cluster) }))
+  .filter((groep) => groep.artikelen.length > 0);
 ---
 
 <Basis titel="Blog over websites voor ondernemers | Grow Easy" omschrijving="Praktische uitleg over de kosten van een website, hosting, onderhoud en een goede voorbereiding. Zonder vakjargon.">
   <section class="paginakop">
     <div class="binnen">
+      <Kruimelpad hier="Blog" />
       <h1>Uitleg voordat je beslist</h1>
       <p class="lead">Antwoorden op vragen die ondernemers stellen voordat ze een website laten maken.</p>
     </div>
   </section>
 
   <section class="band">
-    <div class="binnen artikelen">
-        {artikelen.map(({ id, data }) => (
-          <article><h2><a href={pad(`/blog/${id}/`)}>{data.titel}</a></h2><p>{data.omschrijving}</p></article>
-        ))}
-      </div>
+    <div class="binnen groepen">
+      {groepen.map((groep) => (
+        <section>
+          <h2>{groep.naam}</h2>
+          <div class="artikelen">
+            {groep.artikelen.map(({ id, data }) => (
+              <article><h3><a href={pad(`/blog/${id}/`)}>{data.titel}</a></h3><p>{data.omschrijving}</p></article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   </section>
 
   <OfferteBlok titel="Vraag een prijs voor jouw website" tekst="Vraag een gratis offerte aan en je weet binnen één werkdag wat jouw website kost." />
 </Basis>
 
 <style>
+.groepen{display:grid;gap:var(--r-7)}.groepen h2{margin-bottom:var(--r-5)}
 .artikelen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(var(--r-6),5vw,var(--r-8))}
-.artikelen article{border-top:2px solid var(--biet);padding-block:var(--r-5) var(--r-6)}.artikelen h2{font-size:var(--t-kop3);margin-bottom:var(--r-3)}
-.artikelen h2 a{color:inherit;text-decoration:none}.artikelen h2 a:hover{color:var(--radijs-d)}
+.artikelen article{border-top:2px solid var(--biet);padding-block:var(--r-5) var(--r-6)}.artikelen h3{margin-bottom:var(--r-3)}
+.artikelen h3 a{color:inherit;text-decoration:none}.artikelen h3 a:hover{color:var(--radijs-d)}
 @media(max-width:700px){.artikelen{grid-template-columns:minmax(0,1fr)}}
 </style>

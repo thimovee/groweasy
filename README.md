@@ -31,14 +31,24 @@ Controleer ook of je deze beloften kunt waarmaken:
 - kleine wijzigingen tot een half uur per maand
 - aanvragen na uiterlijk een jaar verwijderd
 
+## Vindbaar in Google
+
+In `src/data/site.ts` staan twee schakelaars:
+
+- `demo: true`: demobalk op elke pagina en geen bedrijfsgegevens voor Google.
+- `indexeren: true`: zoekmachines mogen de site tonen en er komt een sitemap.
+
+Met `demo: false` en `indexeren: true` stopt de build zolang er invulgegevens staan of het formulier niet werkt.
+
+Elke build controleert de vindbaarheid: titels, omschrijvingen, canonicals, links, sitemap en gestructureerde gegevens. Bij een fout stopt de build en gaat er niets online. Los draaien kan met `npm run seo:check`.
+
+De code van Google Search Console zet je in `googleVerificatie` in `src/data/site.ts`.
+
 ## Prijzen wijzigen
 
 Pas `src/data/prijzen.ts` aan. Pagina's, rekenhulp, totalen, metateksten en Google-gegevens volgen vanzelf.
 
-Twee bestanden pas je zelf aan:
-
-- `src/content/blog/wat-kost-een-website-laten-maken.md`: alle prijzen en totalen
-- `src/content/blog/verschil-hosting-en-onderhoud.md`: hosting en onderhoud
+De artikelen in `src/content/blog/` pas je zelf aan. Zoek daar op `€699`, `€10`, `€25`, `€35`, `€360`, `€420`, `€1.059`, `€1.119` en `€1.959`. In `zelf-website-maken-of-laten-maken.md` reken je ook de verschillen en omslagpunten opnieuw uit.
 
 In de afbeelding bij gedeelde links staan de prijzen ook. Die maak je opnieuw met `npm run build`, `npm run deelafbeelding` en nog een keer `npm run build` (Google Chrome is nodig).
 
@@ -55,16 +65,30 @@ Maak `src/content/blog/adres-van-het-artikel.md`. De bestandsnaam wordt het adre
 ```md
 ---
 titel: "Titel van het artikel"
-omschrijving: "Eén of twee zinnen voor het overzicht en Google."
-datum: 2027-01-15
+omschrijving: "Tekst voor Google en het overzicht, ongeveer 150 tekens."
+samenvatting: "Het antwoord op de hoofdvraag in twee of drie zinnen."
+gepubliceerd: 2027-01-15
+cluster: kosten
+afbeelding: ../../assets/blog/adres-van-het-artikel.png
+afbeeldingAlt: "Titel van het artikel"
+gerelateerd: [artikel-een, artikel-twee, artikel-drie]
+bronnen:
+  - titel: "Naam van de bron"
+    url: https://voorbeeld.nl/
+    gecontroleerd: 2027-01-14
 ---
-
-De eerste alinea is de inleiding.
 
 ## Een tussenkop
 ```
 
-Het nieuwste artikel staat bovenaan. De footer toont de nieuwste vier.
+- `cluster` is `kosten`, `kiezen`, `inhoud` of `regels` en bepaalt de groep op de blogpagina.
+- De afbeelding maak je met `npm run artikelafbeeldingen -- adres-van-het-artikel` (Google Chrome is nodig).
+- `bijgewerkt: 2027-02-01` voeg je toe als de inhoud echt is veranderd.
+- Met `concept: true` zie je het artikel alleen bij `npm run dev`.
+- Schrijf links als `../ander-artikel/` en `../../prijzen/`.
+- Elk artikel verwijst naar `/prijzen/`, naar diensten of portfolio, en naar twee andere artikelen. Zorg ook dat twee artikelen naar het nieuwe verwijzen, anders stopt de build.
+
+Het nieuwste artikel staat bovenaan in zijn groep. De footer toont de nieuwste vier. `/seo-maand` in Claude Code helpt met onderwerpen kiezen en bijwerken.
 
 ## Een project toevoegen
 

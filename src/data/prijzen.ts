@@ -1,5 +1,5 @@
 // De enige plek waar de prijzen staan, in hele euro's exclusief btw.
-// Uitzonderingen die je zelf bijwerkt: twee blogartikelen en de deelafbeelding public/og.png (zie README).
+// Uitzonderingen die je zelf bijwerkt: de blogartikelen en de deelafbeelding public/og.png (zie README).
 export const prijzen = {
   /** Website van vijf pagina's, eenmalig */
   website: 699,

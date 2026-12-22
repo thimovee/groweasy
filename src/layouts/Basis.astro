@@ -3,6 +3,7 @@ import gabarito from '../assets/fonts/gabarito.woff2?url';
 import instrumentSans from '../assets/fonts/instrument-sans.woff2?url';
 import '../styles/tokens.css';
 import '../styles/basis.css';
+import DemoBalk from '../components/DemoBalk.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Statistieken from '../components/Statistieken.astro';
@@ -15,10 +16,12 @@ interface Props {
   type?: 'website' | 'article';
   /** Voor pagina's die niet in Google horen. */
   noindex?: boolean;
+  /** Eigen deelafbeelding met een volledig adres. Anders wordt het public/og.png. */
+  afbeelding?: { url: string; alt: string };
 }
-const { titel, omschrijving, type = 'website', noindex = false } = Astro.props;
+const { titel, omschrijving, type = 'website', noindex = false, afbeelding } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const deelafbeelding = new URL(pad('/og.png'), Astro.site).href;
+const deelafbeelding = afbeelding?.url ?? new URL(pad('/og.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -28,7 +31,8 @@ const deelafbeelding = new URL(pad('/og.png'), Astro.site).href;
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{titel}</title>
     <meta name="description" content={omschrijving}>
-    {noindex ? <meta name="robots" content="noindex"> : (
+    {(noindex || !site.indexeren) && <meta name="robots" content="noindex">}
+    {!noindex && (
       <Fragment>
         <link rel="canonical" href={canonical}>
         <meta property="og:type" content={type}>
@@ -38,8 +42,15 @@ const deelafbeelding = new URL(pad('/og.png'), Astro.site).href;
         <meta property="og:description" content={omschrijving}>
         <meta property="og:url" content={canonical}>
         <meta property="og:image" content={deelafbeelding}>
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        {afbeelding && <meta property="og:image:alt" content={afbeelding.alt}>}
+        <meta name="twitter:card" content="summary_large_image">
       </Fragment>
     )}
+    {site.googleVerificatie && <meta name="google-site-verification" content={site.googleVerificatie}>}
+    {site.indexeren && <link rel="sitemap" href={pad('/sitemap-index.xml')}>}
+    <link rel="alternate" type="application/rss+xml" title={`Blog van ${site.naam}`} href={pad('/rss.xml')}>
     <meta name="theme-color" content="#d3124a">
     <link rel="icon" href={pad('/favicon.svg')} type="image/svg+xml">
     <link rel="preload" href={gabarito} as="font" type="font/woff2" crossorigin>
@@ -48,6 +59,7 @@ const deelafbeelding = new URL(pad('/og.png'), Astro.site).href;
   </head>
   <body>
     <a class="skip" href="#inhoud">Naar de inhoud</a>
+    {site.demo && <DemoBalk />}
     <Header />
     <main id="inhoud" tabindex="-1"><slot /></main>
     <Footer />

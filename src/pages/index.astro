@@ -38,7 +38,7 @@ const bedrijf = {
 ---
 
 <Basis titel={titel} omschrijving={omschrijving}>
-  <JsonLd slot="head" data={bedrijf} />
+  {!site.demo && <JsonLd slot="head" data={bedrijf} />}
   <HeroRadijs />
 
   <section class="band">

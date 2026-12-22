@@ -1,48 +1,93 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import JsonLd from '../components/JsonLd.astro';
+import Kruimelpad from '../components/Kruimelpad.astro';
+import { pad } from '../data/pad';
 import { site } from '../data/site';
 import '../styles/lees.css';
 import Basis from './Basis.astro';
-import { pad } from '../data/pad';
 
 interface Props {
   artikel: CollectionEntry<'blog'>;
-  /** Het artikel waar we onderaan naar verwijzen. */
-  leesOok?: CollectionEntry<'blog'>;
+  koppen: MarkdownHeading[];
+  gerelateerd: CollectionEntry<'blog'>[];
 }
-const { artikel, leesOok } = Astro.props;
-const { titel, omschrijving, datum } = artikel.data;
+const { artikel, koppen, gerelateerd } = Astro.props;
+const { titel, seoTitel, omschrijving, samenvatting, gepubliceerd, bijgewerkt, auteur, bronnen } = artikel.data;
+
 // Google kapt titels af rond de 60 tekens. Dan is de vraag belangrijker dan onze naam.
-const metNaam = `${titel} | ${site.naam}`;
-const paginatitel = metNaam.length <= 60 ? metNaam : titel;
+const korteTitel = seoTitel ?? titel;
+const metNaam = `${korteTitel} | ${site.naam}`;
+const paginatitel = metNaam.length <= 60 ? metNaam : korteTitel;
+
+const iso = (datum: Date) => datum.toISOString().slice(0, 10);
+const voluit = (datum: Date) =>
+  datum.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const woorden = (artikel.body ?? '').split(/\s+/).length;
+const minuten = Math.max(1, Math.round(woorden / 200));
+const inhoud = woorden > 400 ? koppen.filter(({ depth }) => depth === 2) : [];
+
+const afbeelding = new URL(artikel.data.afbeelding.src, Astro.site).href;
+const organisatie = { '@type': 'Organization', name: site.naam, url: site.url };
 ---
 
-<Basis titel={paginatitel} omschrijving={omschrijving} type="article">
+<Basis titel={paginatitel} omschrijving={omschrijving} type="article" afbeelding={{ url: afbeelding, alt: artikel.data.afbeeldingAlt }}>
   <JsonLd
     slot="head"
     data={{
       '@type': 'BlogPosting',
       headline: titel,
       description: omschrijving,
+      image: afbeelding,
       inLanguage: 'nl',
-      datePublished: datum.toISOString().slice(0, 10),
-      author: { '@type': 'Organization', name: site.naam },
+      datePublished: iso(gepubliceerd),
+      dateModified: iso(bijgewerkt ?? gepubliceerd),
+      author: auteur === site.naam ? organisatie : { '@type': 'Person', name: auteur },
+      publisher: organisatie,
       mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
     }}
   />
   <article>
-    <div class="paginakop"><div class="binnen lees"><h1>{titel}</h1></div></div>
+    <div class="paginakop">
+      <div class="binnen lees">
+        <Kruimelpad via={[{ naam: 'Blog', url: '/blog/' }]} hier={titel} />
+        <h1>{titel}</h1>
+        <p class="lead">{samenvatting}</p>
+        <p class="gegevens">
+          Door {auteur}. Gepubliceerd op <time datetime={iso(gepubliceerd)}>{voluit(gepubliceerd)}</time>{bijgewerkt && <Fragment>, bijgewerkt op <time datetime={iso(bijgewerkt)}>{voluit(bijgewerkt)}</time></Fragment>}. {minuten} {minuten === 1 ? 'minuut' : 'minuten'} lezen.
+        </p>
+      </div>
+    </div>
     <div class="binnen lees band">
-      <slot />
+      {inhoud.length > 3 && (
+        <nav class="inhoud" aria-labelledby="inhoudsopgave">
+          <p id="inhoudsopgave">In dit artikel</p>
+          <ul>{inhoud.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="tekst"><slot /></div>
+      {bronnen.length > 0 && (
+        <section class="bronnen">
+          <h2>Bronnen</h2>
+          <ul>{bronnen.map((bron) => <li><a href={bron.url}>{bron.titel}</a>, bekeken op {voluit(bron.gecontroleerd)}</li>)}</ul>
+        </section>
+      )}
       <aside class="blokje"><h2>Wat kost jouw website?</h2><p>Reken het zelf uit op de <a href={pad('/prijzen/')}>prijzenpagina</a>, of laat ons een offerte maken met een vaste prijs.</p><div class="knoppen"><a class="knop" href={pad('/contact/')}>Gratis offerte aanvragen</a></div></aside>
-      {leesOok && <p class="ook">Lees ook: <a href={pad(`/blog/${leesOok.id}/`)}>{leesOok.data.titel}</a></p>}
+      <section>
+        <h2>Lees ook</h2>
+        <ul>{gerelateerd.map(({ id, data }) => <li><a href={pad(`/blog/${id}/`)}>{data.titel}</a></li>)}</ul>
+      </section>
     </div>
   </article>
 </Basis>
 
 <style>
-/* De eerste alinea van een artikel is de inleiding. */
-.lees > :global(p:first-child){font-size:var(--t-lead);line-height:1.55}
-.ook{margin-top:var(--r-6)}
+.gegevens{margin-top:var(--r-4);font-size:var(--t-klein)}
+.inhoud{border-bottom:1px solid var(--lijn);padding-bottom:var(--r-5);margin-bottom:var(--r-6)}
+.inhoud p{font-weight:700;margin-bottom:var(--r-3)}
+.inhoud ul{margin:0;padding-left:1.2em}
+.tekst > :global(h2:first-child){margin-top:0}
+.bronnen{font-size:var(--t-klein);overflow-wrap:anywhere}
 </style>

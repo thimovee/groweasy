@@ -1,0 +1,36 @@
+---
+import { pad } from '../data/pad';
+import JsonLd from './JsonLd.astro';
+
+interface Props {
+  /** De naam van deze pagina. */
+  hier: string;
+  /** Pagina's tussen Home en deze pagina. */
+  via?: { naam: string; url: `/${string}` }[];
+}
+const { hier, via = [] } = Astro.props;
+const stappen = [{ naam: 'Home', url: '/' as const }, ...via];
+const data = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ...stappen.map(({ naam, url }) => ({ name: naam, item: new URL(pad(url), Astro.site).href })),
+    { name: hier, item: new URL(Astro.url.pathname, Astro.site).href },
+  ].map((stap, i) => ({ '@type': 'ListItem', position: i + 1, ...stap })),
+};
+---
+
+<nav class="kruimels" aria-label="Kruimelpad">
+  <ol>
+    {stappen.map(({ naam, url }) => <li><a href={pad(url)}>{naam}</a></li>)}
+    <li aria-current="page">{hier}</li>
+  </ol>
+</nav>
+<JsonLd data={data} />
+
+<style>
+.kruimels{margin-bottom:var(--r-4);font-size:var(--t-klein)}
+ol{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0}
+li+li::before{content:"/";margin-inline:var(--r-2);color:var(--grijs)}
+a{display:inline-block;padding-block:var(--r-1)}
+li:last-child{padding-block:var(--r-1)}
+</style>

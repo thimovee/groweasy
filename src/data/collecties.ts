@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
 
-/** Nieuwste artikel eerst. Bij gelijke datum telt `volgorde`. */
+/** Nieuwste artikel eerst. Bij gelijke datum telt `volgorde`. Concepten zie je alleen in dev. */
 export const alleArtikelen = async () =>
-  (await getCollection('blog')).sort(
+  (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.concept)).sort(
     (a, b) =>
-      b.data.datum.getTime() - a.data.datum.getTime() || a.data.volgorde - b.data.volgorde,
+      b.data.gepubliceerd.getTime() - a.data.gepubliceerd.getTime() ||
+      a.data.volgorde - b.data.volgorde,
   );
 
 export const alleProjecten = async () =>

@@ -13,7 +13,10 @@ const isInvulgegeven: [veld: string, waarde: string, patroon: RegExp][] = [
   ['kvk', site.kvk, /^0+$/],
 ];
 
-/** Waarschuwt bij het bouwen zolang er nog invulgegevens op de site staan. */
+/**
+ * Waarschuwt bij het bouwen zolang er nog invulgegevens op de site staan. Is de site bedoeld
+ * als echt, vindbaar bedrijf (demo: false, indexeren: true), dan stopt de build.
+ */
 export function controleerGegevens(): AstroIntegration {
   return {
     name: 'controleer-gegevens',
@@ -30,9 +33,16 @@ export function controleerGegevens(): AstroIntegration {
           }
         }
 
+        if (site.domein.endsWith('.github.io')) {
+          open.push('het offerteformulier werkt niet: GitHub Pages voert verstuur.php niet uit');
+        }
+
         if (open.length > 0) {
+          if (!site.demo && site.indexeren) {
+            throw new Error(`De site kan nog niet live als echt bedrijf:\n  - ${open.join('\n  - ')}`);
+          }
           logger.warn(
-            `Nog niet klaar om live te gaan. Vervang deze invulgegevens:\n  - ${open.join('\n  - ')}`,
+            `Nog niet klaar om live te gaan. Los dit eerst op:\n  - ${open.join('\n  - ')}`,
           );
         }
       },
